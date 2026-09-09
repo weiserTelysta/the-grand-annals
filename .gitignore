@@ -1,0 +1,31 @@
+# MkDocs build output
+site/
+.layout-artifacts/
+.layout-artifacts-final/
+.layout-artifacts-*/
+.artifacts/
+site-*/
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+
+# Syncthing folder markers
+.stfolder/
+**/.stfolder/
+**/syncthing-folder-*.txt
+
+# Obsidian machine-local state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+.obsidian/plugins/obsidian-git/obsidian_askpass.sh
+docs/.obsidian/workspace.json
+docs/.obsidian/workspace-mobile.json
+docs/.obsidian/cache/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.tmp
