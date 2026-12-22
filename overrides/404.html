@@ -8,6 +8,9 @@
       <li><a href="{{ base_url }}/">返回首页</a></li>
       <li><a href="{{ base_url }}/索引/">前往条目索引</a></li>
     </ul>
+  {% elif config.theme.language == 'ja' %}
+    <h1>記録が見つかりません</h1>
+    <p><a href="/ja/">扉に戻る</a></p>
   {% else %}
     <h1>Page not found</h1>
     <p>This page may have moved, been renamed, or not yet been published.</p>
