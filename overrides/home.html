@@ -1,19 +1,42 @@
 {% extends "main.html" %}
-
 {% block content %}
-  <section class="hero-section" data-hero aria-labelledby="annals-title">
-    <div class="hero-vignette" aria-hidden="true"></div>
-    <div class="hero-content">
-      <div class="hero-insignia" aria-hidden="true">
-        <img src="{{ 'assets/images/life-flower.svg?v=3' | url }}" width="68" height="68" alt="Weiser · 生命之花">
-      </div>
-      <p class="hero-kicker">The Grand Annals</p>
-      <h1 id="annals-title" class="epic-title">龙冠枯荣</h1>
-      <p class="epic-subtitle" id="annals-intro">在此翻开尘封的纪年，<br>循帝国余晖，见山河、文明与众生。</p>
-
-      <nav class="hero-actions" aria-label="首页入口" aria-describedby="annals-intro">
-        <a href="{{ '开始阅读/' | url }}" class="hero-enter-link" aria-label="进入《龙冠枯荣》，开始阅读">开始阅读</a>
-      </nav>
+<section class="hero-section" data-hero aria-labelledby="annals-title">
+  <div class="astrolabe">
+    <svg class="dial" viewBox="-200 -200 400 400" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs>
+        <path id="star" d="M0-9 Q1-1 6 0 Q1 1 0 9 Q-1 1-6 0 Q-1-1 0-9" fill="currentColor" stroke="none"/>
+      </defs>
+      <circle r="147" stroke-width=".6"/>
+      <circle r="142" stroke-width=".4"/>
+      <circle r="132" stroke-width=".5" opacity=".6"/>
+      <circle r="137" stroke-width="4" stroke-dasharray=".65 5.35" pathLength="864"/>
+      <g class="zodiac">
+        {% for n in range(24) %}
+        <g transform="rotate({{ n*15 }})">
+          <path d="M0-132V-142" stroke-width="1"/>
+          {% if n%3 == 0 %}<use href="#star" y="-147"/>{% endif %}
+        </g>
+        {% endfor %}
+      </g>
+      <g class="ecliptic" opacity=".66" stroke-width=".6">
+        <ellipse rx="132" ry="108" transform="rotate(-32)"/>
+        <ellipse rx="130" ry="115" transform="rotate(-32)"/>
+        <circle cx="112" cy="-70" r="3" fill="currentColor"/>
+      </g>
+      <g class="needle"><path d="M0-114 L-4-128 0-124 4-128Z" fill="currentColor"/></g>
+    </svg>
+    <h1 id="annals-title">龙冠枯荣</h1>
+    <div class="hero-actions">
+      <a href="{{ '开始阅读/' | url }}" class="hero-enter-link">
+        <span class="hero-insignia" aria-hidden="true"><img src="{{ 'assets/images/life-flower.svg?v=3' | url }}" width="68" height="68" alt="Weiser · 生命之花"></span>
+        <span>开始阅读</span>
+      </a>
     </div>
-  </section>
+    <nav aria-label="分卷阅读">
+      {% for volume in ['世界总览','法则设定','山河地理','文明诸邦','历史纪元','众生谱系','星辰微光','索引'] %}
+      <a class="volume" href="{{ (volume ~ '/') | url }}" style="--angle:{{ loop.index0 * 45 }}deg">{{ volume }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
 {% endblock %}

@@ -38,7 +38,7 @@
   }
 
   function getHeroImageVariant() {
-    if (window.matchMedia("(max-width: 48em)").matches) return "mobile-960";
+    if (window.matchMedia("(orientation: portrait)").matches) return "mobile-960";
 
     const pixelWidth = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
     return pixelWidth > 1800 ? "desktop-2560" : "desktop-1600";
@@ -49,6 +49,17 @@
     if (!hero || hero.dataset.initialized === "true") return;
 
     hero.dataset.initialized = "true";
+    const needle = hero.querySelector(".needle");
+    let bearing = 0;
+    hero.querySelectorAll(".volume").forEach((link) => {
+      const point = () => {
+        const angle = parseFloat(link.style.getPropertyValue("--angle"));
+        bearing += ((angle - bearing) % 360 + 540) % 360 - 180;
+        needle.style.transform = `rotate(${bearing}deg)`;
+      };
+      link.addEventListener("pointerenter", point);
+      link.addEventListener("focus", point);
+    });
     const body = document.body;
     const period = document.documentElement.dataset.annalsPeriod
       || getCurrentPeriod(new Date().getHours());
