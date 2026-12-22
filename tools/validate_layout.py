@@ -253,6 +253,12 @@ def inspect(driver: webdriver.Chrome) -> dict[str, object]:
           tabsListVerticalOverflow: Boolean(tabsList && tabsList.scrollHeight > tabsList.clientHeight),
           tabsListOverflowY: tabsListStyles?.overflowY ?? null,
           heroActions: article ? article.querySelectorAll('.hero-actions a').length : 0,
+          usableVolumes: hero ? [...hero.querySelectorAll('a.volume')].filter(link => {
+            const {left, top, right, bottom} = link.getBoundingClientRect();
+            const hit = document.elementFromPoint((left + right)/2, (top + bottom)/2);
+            return left >= 0 && top >= 0 && right <= innerWidth && bottom <= innerHeight
+              && hit?.closest('a') === link;
+          }).length : 0,
           heroLeft: heroRect?.left ?? null,
           heroWidth: heroRect?.width ?? null,
           mainInnerLeft: mainInnerRect?.left ?? null,
@@ -754,6 +760,8 @@ def main() -> int:
             expected_palette_buttons = 0 if result["isHome"] else 1
             if result["paletteButtons"] != expected_palette_buttons:
                 errors.append(f"{label}: expected one visible theme control {result}")
+            if result["isHome"] and result["usableVolumes"] != 8:
+                errors.append(f"{label}: a volume is clipped or unreachable {result}")
             if result["isHome"] and result["heroActions"] != 1:
                 errors.append(f"{label}: homepage must expose one primary entry {result}")
             if result["isHome"] and result["scrollHeight"] > result["viewportHeight"] + 1:

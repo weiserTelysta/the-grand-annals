@@ -45,256 +45,97 @@ html[data-annals-page="home"] .md-content__inner::before {
 }
 
 .hero-section {
-  --hero-image: linear-gradient(#111722, #111722);
-  align-items: center;
-  backface-visibility: hidden;
-  box-sizing: border-box;
-  color: var(--annals-cover-text);
-  display: grid;
-  height: 100vh;
-  height: 100svh;
-  height: 100dvh;
+  --gold: #f2cf91;
+  --hero-image: linear-gradient(#101320,#17111a);
+  position: relative;
   isolation: isolate;
-  justify-items: center;
-  min-height: 0;
   overflow: hidden;
-  padding: clamp(1rem, 3vw, 2.5rem);
-  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  background: linear-gradient(30deg,#090910aa,transparent 55%), var(--hero-image) center 22% / cover;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+}
+.astrolabe {
+  width: min(44vw, 71vh, 650px);
+  aspect-ratio: 1;
+  position: absolute;
+  bottom: 4%;
+  left: 3%;
+  container-type: inline-size;
+  color: var(--gold);
   text-align: center;
-  width: 100%;
-  z-index: 2;
+  text-shadow: 0 1px 6px #08050b,0 0 18px #08050b;
 }
-
-.hero-section::before {
-  background-image:
-    linear-gradient(90deg, rgba(10, 11, 18, 0.68) 0%, rgba(20, 15, 19, 0.13) 35%, rgba(13, 14, 23, 0.16) 60%, rgba(7, 10, 17, 0.68) 100%),
-    linear-gradient(180deg, rgba(18, 12, 15, 0.08) 45%, rgba(7, 9, 15, 0.62) 100%),
-    var(--hero-image);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+.astrolabe::before {
   content: "";
-  inset: 0;
   position: absolute;
-  transform: scale(1.002);
-  z-index: -3;
-}
-
-.hero-section::after {
-  background:
-    radial-gradient(circle at 50% 44%, transparent 0 26%, rgba(7, 8, 14, 0.12) 62%, rgba(6, 7, 12, 0.46) 100%);
-  content: "";
-  inset: 0;
+  inset: -27%;
+  background: radial-gradient(closest-side,#100d1aee 12%,#110e1cd9 49%,#0e0b17b8 66%,transparent);
   pointer-events: none;
-  position: absolute;
-  z-index: -2;
 }
-
-.hero-vignette {
-  inset: clamp(0.8rem, 1.6vw, 1.3rem);
-  pointer-events: none;
-  position: absolute;
-  z-index: 1;
+.dial { position:absolute; inset:0; width:100%; opacity:.84; pointer-events:none }
+.needle { opacity:0; transition:transform .46s cubic-bezier(.2,.8,.3,1), opacity .2s }
+.astrolabe:has(.volume:is(:hover,:focus-visible)) .needle { opacity:1 }
+.md-typeset .astrolabe #annals-title {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  font-family:var(--annals-font-cover);
+  font-weight:600;
+  line-height:1.25;
+  font-size:10.8cqw;
+  letter-spacing:.12em;
+  padding-left:.12em;
+  color:#fff3d8;
+  white-space:nowrap;
+  pointer-events:none;
+  z-index:1;
 }
-
-.hero-vignette::before,
-.hero-vignette::after {
-  background: linear-gradient(90deg, transparent, rgba(244, 223, 183, 0.58), transparent);
-  content: "";
-  height: 1px;
-  left: 50%;
-  position: absolute;
-  transform: translateX(-50%);
-  width: min(6rem, 22vw);
+.md-typeset .astrolabe a:is(.volume,.hero-enter-link) {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  color:#ffe6b9;
+  text-decoration:none;
+  background:none;
+  white-space:nowrap;
+  font-size:clamp(14px,3.35cqw,20px);
+  letter-spacing:.1em;
+  padding-left:.1em;
+  transition:color .25s, text-shadow .25s, scale .25s;
 }
-
-.hero-vignette::before { top: 0; }
-.hero-vignette::after { bottom: 0; }
-
-.hero-content {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  max-width: 54rem;
-  min-width: 0;
-  position: relative;
-  width: min(100%, 54rem);
-  z-index: 2;
+.hero-enter-link { inset:19% 24%; align-content:space-between; padding-block:6% }
+.hero-insignia img { display:block; width:15cqw; transition:transform .7s }
+.hero-enter-link span:last-child { letter-spacing:.28em; padding-left:.28em }
+.volume {
+  left:calc(50% + 45% * sin(var(--angle)));
+  top:calc(50% - 45% * cos(var(--angle)));
+  translate:-50% -50%;
+  min-height:44px;
+  min-width:48px;
 }
-
-.has-js .hero-content {
-  opacity: 0;
-  transform: translateY(4px);
+.md-typeset .astrolabe a:is(.volume,.hero-enter-link):is(:hover,:focus-visible) {
+  color:white;
+  text-shadow:0 0 10px #ffbc53,0 1px 6px black;
+  scale:1.07;
 }
-
-.has-js body.hero-ready .hero-content {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 220ms var(--annals-ease-emphasized), transform 220ms var(--annals-ease-emphasized);
+.hero-enter-link:is(:hover,:focus-visible) img {transform: rotate(60deg)}
+@media (max-aspect-ratio:1/1) {
+  .hero-section {background:linear-gradient(transparent 30%, #090b18c9),var(--hero-image) center top / cover}
+  .astrolabe {width:min(87vw,54vh); left:50%; translate:-50% 0;bottom:max(4%,env(safe-area-inset-bottom))}
 }
-
-.hero-kicker {
-  color: rgba(255, 248, 233, 0.78);
-  font-family: var(--annals-font-latin);
-  font-size: clamp(0.57rem, 1vw, 0.67rem);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  margin: 0 0 1rem !important;
-  text-transform: uppercase;
+.volume:is(:nth-child(3),:nth-child(7)) {writing-mode:vertical-rl; min-height:60px}
+@media (max-width: 480px), (max-height: 570px) {
+  .md-typeset .astrolabe a.volume { letter-spacing:0; padding:0; font-size:13px }
 }
-
-.md-typeset .epic-title {
-  color: var(--annals-cover-title);
-  font-family: var(--annals-font-cover);
-  font-size: clamp(2.6rem, 5.3vw, 4.25rem);
-  font-weight: 600;
-  letter-spacing: 0.075em;
-  line-height: 1.08;
-  margin: 0 !important;
-  max-width: none;
-  padding-left: 0.065em;
-  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.62), 0 0 32px rgba(139, 36, 40, 0.16);
-  white-space: nowrap;
+@media (prefers-reduced-motion:no-preference) {
+  .ecliptic { animation: precession 42s linear infinite }
+  .astrolabe:focus-within .ecliptic, .astrolabe:hover .ecliptic { animation-play-state: paused }
+  .dial {animation:align-stars 1.2s cubic-bezier(.2,.8,.25,1) backwards}
+  .volume {animation:light-stars .65s .15s backwards}
 }
-
-.epic-subtitle {
-  color: rgba(255, 250, 241, 0.9);
-  font-family: var(--annals-font-body);
-  font-size: clamp(0.82rem, 1.35vw, 0.94rem);
-  letter-spacing: 0.02em;
-  line-height: 1.72;
-  margin: clamp(1.25rem, 2.4vw, 1.85rem) 0 1.15rem !important;
-  max-width: 36em !important;
-  overflow-wrap: anywhere;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
-  text-wrap: balance;
-}
-
-.hero-actions {
-  align-items: baseline;
-  display: flex;
-  gap: clamp(1rem, 2.2vw, 1.55rem);
-  justify-content: center;
-}
-
-.hero-enter-link {
-  align-items: center;
-  display: inline-flex;
-  justify-content: center;
-  min-height: 2.45rem;
-  padding: 0.35rem 0.08rem;
-  position: relative;
-  text-decoration: none !important;
-}
-
-.hero-enter-link {
-  color: var(--annals-cover-text) !important;
-  font-size: clamp(0.92rem, 1.25vw, 1.02rem);
-  font-weight: 650;
-  letter-spacing: 0.035em;
-}
-
-.hero-enter-link::after {
-  background: currentColor;
-  bottom: 0.18rem;
-  content: "";
-  height: 1px;
-  left: 0;
-  opacity: 0.72;
-  position: absolute;
-  transform: scaleX(0.38);
-  transform-origin: center;
-  transition: transform 180ms var(--annals-ease-emphasized), opacity 180ms var(--annals-ease-standard);
-  width: 100%;
-}
-
-.hero-enter-link:hover {
-  color: #ffffff !important;
-}
-
-.hero-enter-link:is(:hover, :focus-visible)::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-body.time-morning .hero-section::before,
-body.time-afternoon .hero-section::before {
-  background-image:
-    linear-gradient(90deg, rgba(36, 21, 24, 0.48) 0%, rgba(35, 24, 24, 0.08) 38%, rgba(16, 18, 26, 0.18) 62%, rgba(8, 11, 18, 0.62) 100%),
-    linear-gradient(180deg, rgba(41, 24, 24, 0.05) 46%, rgba(8, 10, 17, 0.54) 100%),
-    var(--hero-image);
-}
-
-@media screen and (max-height: 30rem) {
-  html[data-annals-page="home"],
-  html[data-annals-page="home"] body {
-    height: auto;
-    overflow-y: auto !important;
-  }
-
-  .hero-section {
-    height: auto;
-    min-height: 100dvh;
-  }
-}
-
-@media screen and (max-height: 42rem) and (min-width: 48.01em) {
-  .hero-kicker { margin-bottom: 0.65rem !important; }
-
-  .md-typeset .epic-title {
-    font-size: clamp(2.4rem, 8vh, 3.35rem);
-  }
-
-  .epic-subtitle {
-    margin-block: 0.9rem 0.75rem !important;
-  }
-}
-
-/* Keep the faces and the observatory in the open part of the cover. */
-html[data-annals-page="home"] .hero-section {
-  justify-items:start;
-  align-items:end;
-  padding: 0 8vw max(9vh,48px);
-  text-align:left;
-}
-html[data-annals-page="home"] .hero-section::before {
-  background-image: linear-gradient(12deg,#080b15 0%,rgba(9,11,22,.87) 16%,rgba(12,12,22,.26) 49%,transparent 76%),
-    linear-gradient(95deg,rgba(10,10,19,.45),transparent 62%), var(--hero-image);
-}
-.hero-section .hero-content {width:fit-content;align-items:flex-start}
-.hero-section .hero-insignia {width:155px;color:var(--honey);margin-bottom:10px}
-.hero-section .hero-insignia img {display:block;width:clamp(48px,8vh,80px);height:auto}
-.hero-section .hero-kicker {
-  font: 400 clamp(13px,1.23vw,19px)/1.6 Baskerville,Georgia,serif;
-  letter-spacing:.25em;color:#f3d6a5;margin-bottom:1rem!important
-}
-html[data-annals-page="home"] .md-typeset h1.epic-title {
-  font:600 clamp(58px,min(7.35vw,12vh),126px)/1.18 var(--annals-font-cover);
-  padding:0;letter-spacing:.14em;color:var(--vellum);border:0;margin:0 0 0 -.05em!important
-}
-.hero-section .epic-subtitle {
-  font:400 clamp(16px,1.24vw,22px)/2 var(--annals-font-body);
-  margin:clamp(16px,3vh,40px) 0!important;letter-spacing:.09em;color:#efe4d3
-}
-.hero-section .hero-enter-link {
-  font:500 17px/1.5 var(--annals-font-body);letter-spacing:.24em;
-  color:var(--honey)!important;gap:1.2rem;padding:0
-}
-.hero-section .hero-enter-link::after {
-  position:static;opacity:1;width:80px;height:10px;transform:none;
-  background:linear-gradient(currentColor,currentColor) left center/100% 1px no-repeat,
-    linear-gradient(45deg,transparent 44%,currentColor 46% 54%,transparent 56%) right top/6px 6px no-repeat;
-  transition:translate .32s ease
-}
-.hero-section .hero-enter-link:hover::after {translate:10px}
-@media (max-width:760px) {
-  html[data-annals-page="home"] .hero-section {padding:0 7vw max(7vh,32px)}
-  .hero-section .hero-insignia {width:120px}
-  html[data-annals-page="home"] .md-typeset h1.epic-title {font-size:clamp(42px,13vw,76px)}
-  .hero-section .epic-subtitle {font-size:clamp(13px,3.6vw,17px);letter-spacing:.04em}
-}
-@media(max-height:530px) {
-  .hero-section .hero-insignia {display:none}
-  html[data-annals-page="home"] .hero-section {padding:24px 7vw}
-  .hero-section .epic-subtitle {margin:10px 0!important}
-}
+@keyframes precession {to {transform:rotate(360deg)}}
+@keyframes align-stars {from {opacity:0; transform:rotate(-20deg) scale(.89)}}
+@keyframes light-stars {from {opacity:0; translate:-50% -30%}}

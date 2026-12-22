@@ -97,7 +97,7 @@
               ? "evening"
               : "night";
         const coverImageBase = "{{ 'assets/illustration/' | url }}".replace(/\/?$/, "/");
-        const coverIsMobile = window.matchMedia("(max-width: 48em)").matches;
+        const coverIsMobile = window.matchMedia("(orientation: portrait)").matches;
         const coverPixelWidth = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
         const coverVariant = coverIsMobile
           ? "mobile-960"
