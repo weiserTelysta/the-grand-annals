@@ -17,7 +17,7 @@ extra_css:
   - assets/stylesheets/folio.css?v=aurea-1
 
 extra_javascript:
-  - assets/javascripts/annals.js?v=reading-4
+  - assets/javascripts/annals.js?v=touch-2
 
 nav:
   - Home: index.md

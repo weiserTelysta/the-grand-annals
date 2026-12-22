@@ -457,3 +457,29 @@ window.addEventListener("click", (event) => {
     event.stopImmediatePropagation();
   }
 }, true);
+
+// Warm the browser HTTP cache used by Material's XHR, including in WebKit.
+// Keep the cover, other editions, downloads and search outside this path.
+(() => {
+  const edition = path => path.match(/^\/(en|ja)(?:\/|$)/)?.[1] || "zh";
+  const warmed = new Set();
+  function warm(event) {
+    const link = event.target.closest?.(".md-tabs a, .md-nav a, .md-content a");
+    if (!link || !link.href || link.target || link.hasAttribute("download") ||
+        navigator.connection?.saveData || document.visibilityState !== "visible") return;
+    const url = new URL(link.href);
+    const path = url.pathname;
+    if (url.origin !== location.origin || url.search || !path.endsWith("/") ||
+        path === "/" || path === location.pathname || warmed.has(path) ||
+        edition(path) !== edition(location.pathname)) return;
+    warmed.add(path);
+    fetch(path, {mode:"same-origin", redirect:"error", priority:"low"})
+      .then(response => {
+        if (!response.ok) warmed.delete(path);
+        return response.arrayBuffer();
+      }).catch(() => warmed.delete(path));
+  }
+  for (const type of ["pointerover", "focusin", "pointerdown"]) {
+    document.addEventListener(type, warm, {passive:true});
+  }
+})();
