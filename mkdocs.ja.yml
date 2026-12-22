@@ -8,16 +8,16 @@ site_dir: site/ja
 strict: true
 
 extra_css:
-  - assets/stylesheets/tokens.css?v=paper-20261222
-  - assets/stylesheets/base.css?v=paper-20261222
-  - assets/stylesheets/components.css?v=paper-20261222
-  - assets/stylesheets/home.css?v=paper-20261222
-  - assets/stylesheets/responsive.css?v=paper-20261222
+  - assets/stylesheets/tokens.css?v=silver-3
+  - assets/stylesheets/base.css?v=silver-3
+  - assets/stylesheets/components.css?v=silver-3
+  - assets/stylesheets/home.css?v=silver-3
+  - assets/stylesheets/responsive.css?v=silver-3
 
-  - assets/stylesheets/folio.css?v=paper-20261222
+  - assets/stylesheets/folio.css?v=silver-3
 
 extra_javascript:
-  - assets/javascripts/annals.js
+  - assets/javascripts/annals.js?v=silver-3
 
 nav:
   - 扉: index.md
@@ -25,8 +25,8 @@ nav:
   - 人物: human/index.md
 
 theme:
-  logo: assets/images/weiser-bloom.svg
-  favicon: assets/images/weiser-bloom.svg
+  logo: assets/images/life-flower.svg
+  favicon: assets/images/life-flower.svg
   name: material
   font: false
   language: ja
