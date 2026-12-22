@@ -14,10 +14,10 @@ extra_css:
   - assets/stylesheets/home.css?v=silver-3
   - assets/stylesheets/responsive.css?v=silver-3
 
-  - assets/stylesheets/folio.css?v=silver-3
+  - assets/stylesheets/folio.css?v=reading-4
 
 extra_javascript:
-  - assets/javascripts/annals.js?v=silver-3
+  - assets/javascripts/annals.js?v=reading-4
 
 nav:
   - 扉: index.md
