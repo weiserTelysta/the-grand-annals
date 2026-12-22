@@ -1,10 +1,10 @@
 ---
-title: The Grand Annals
-description: 『The Grand Annals』日本語版は現在準備中です。
+title: 龍冠枯栄
+description: Weiser が描く幻想世界『龍冠枯栄』への入口。帝国の残照をたどり、世界を支える法則と、歴史を生きた人々の物語をひもときます。
 ---
 
-# The Grand Annals
+# 龍冠枯栄
 
-日本語版は現在公開準備中です。現行の正式版は簡体字中国語です。
+長く閉ざされていた年代記を開く。帝国の残照のなかに、山河が、文明が、そこに暮らす人々の姿が浮かび上がる。
 
-[中国語版を読む](https://annals.telysta.com/)
+まずは[龍と聖樹の子ら](world/index.md)から。あるいは[塞勒林家の人々](human/index.md)の生涯から。魔法や地理、歴史については[中国語版の読書案内](https://annals.telysta.com/开始阅读/)もご覧ください。

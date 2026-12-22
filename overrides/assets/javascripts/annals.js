@@ -87,7 +87,7 @@
     );
 
     if (searchDialog && !searchDialog.hasAttribute("aria-label")) {
-      searchDialog.setAttribute("aria-label", "站内搜索");
+      searchDialog.setAttribute("aria-label", ({ en: "Search", ja: "サイト内検索" })[document.documentElement.lang] || "站内搜索");
     }
 
     document.querySelectorAll("nav.md-nav[aria-labelledby]").forEach((nav) => {
@@ -343,3 +343,18 @@
     document$.subscribe(initializePage);
   }
 })();
+
+// Each edition owns a separate navigation tree and search index. The
+// illustrated Chinese cover also has its own document theme and resources.
+window.addEventListener("click", (event) => {
+  const link = event.target.closest?.("a[href]");
+  if (!link || event.defaultPrevented || link.target || link.hasAttribute("download") ||
+      event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const to = new URL(link.href, location.href);
+  const edition = path => path.match(/^\/(en|ja)(?:\/|$)/)?.[1] || "zh";
+  if (to.origin === location.origin &&
+      (edition(to.pathname) !== edition(location.pathname) ||
+       (to.pathname === "/") !== (location.pathname === "/"))) {
+    event.stopImmediatePropagation();
+  }
+}, true);
