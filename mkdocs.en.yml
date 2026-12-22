@@ -25,8 +25,8 @@ nav:
   - People: human/index.md
 
 theme:
-  logo: assets/images/life-flower.svg
-  favicon: assets/images/life-flower.svg
+  logo: assets/images/life-flower.svg?v=3
+  favicon: assets/images/life-flower.svg?v=3
   name: material
   font: false
   language: en
