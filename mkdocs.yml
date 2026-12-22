@@ -25,16 +25,22 @@ extra_css:
   - assets/stylesheets/home.css?v=20260908-reading-layout-v22
   - assets/stylesheets/responsive.css?v=20260908-reading-layout-v22
 
+  - assets/stylesheets/folio.css
+
 extra_javascript:
   - assets/javascripts/annals.js?v=20260908-reading-layout-v22
   - assets/javascripts/ambient.js?v=20260908-reading-layout-v22
 
 theme:
+  logo: assets/images/weiser-bloom.svg
+  favicon: assets/images/weiser-bloom.svg
   name: material
   language: zh
   font: false
   custom_dir: overrides
   features:
+    - navigation.instant
+    - navigation.instant.progress
     - navigation.tabs
     - navigation.tracking
     - navigation.sections
@@ -61,8 +67,6 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: 切换到浅色模式
-  icon:
-    logo: material/book-open-page-variant
 
 extra:
   generator: false
@@ -116,3 +120,4 @@ markdown_extensions:
 
 hooks:
   - tools/mkdocs_hooks.py
+  - tools/editions.py
