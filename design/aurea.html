@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>龙冠枯荣 · AUREA 阅读色板</title>
+<link rel="stylesheet" href="../overrides/assets/stylesheets/tokens.css">
+<style>
+@font-face{font-family:"Annals SC";src:url("../overrides/assets/fonts/noto-sans-sc-reading.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:var(--annals-obsidian);background:#edeae6;font:16px/1.8 "Annals SC",sans-serif}
+main{max-width:1370px;margin:auto;padding:3.5vw}
+header,aside,section{display:flex;align-items:center;gap:16px}
+header{margin-bottom:26px}
+h1,h2{font-weight:500;margin:0}
+h1{font-size:22px;letter-spacing:.1em}
+h2{font-size:24px;margin:.75em 0 .45em}
+small,code,output{font:13px/1.65 system-ui,sans-serif;letter-spacing:.05em}
+header small,output{margin-left:auto}
+aside{gap:0;align-items:stretch;flex-wrap:wrap}
+button{color:inherit;font:inherit;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+aside button{flex:1;padding:20px 1.8vw;min-width:124px}
+aside code{display:block;margin-top:2.4em}
+section{display:grid;gap:0;grid-template-columns:1fr 1fr;align-items:stretch;margin-top:25px}
+article{background:var(--annals-canvas);color:var(--annals-text);padding:clamp(22px,3.4vw,52px);min-width:0}
+article small{color:var(--annals-text-muted)}
+p{font-size:clamp(16px,1.35vw,17px);line-height:1.86;margin:0 0 .88em;letter-spacing:.008em;text-wrap:pretty}
+a{color:var(--annals-primary);text-underline-offset:.21em}
+footer{margin-top:2em;display:grid;gap:6px}
+footer button{display:grid;grid-template-columns:22px 1fr 1fr auto;gap:10px;align-items:center;padding:4px 0;background:transparent;font-size:14px}
+i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #9994}
+button:hover code{text-decoration:underline}
+output{display:block;min-height:24px;text-align:right}
+@media(max-width:780px){section{grid-template-columns:1fr}header{flex-wrap:wrap;gap:8px}header small{width:100%}aside button{padding:12px}aside code{margin-top:.5em}h1{font-size:19px}}
+</style>
+<main>
+<header><img width="32" src="../overrides/assets/brand/annals-symbol-ink.svg" alt=""><h1>龙冠枯荣　阅读色板</h1><small>AUREA　III.02　 /　Noto Sans SC</small></header>
+<aside></aside>
+<section></section>
+<output aria-live="polite">点选色样复制色值</output>
+<template>
+<small></small>
+<h2>魔法体系</h2>
+<p>这个世界在首观之后，万象森罗才得以显现。彼时，圣树于经纬中生长，孕育出古龙、古灵，前者振翮而去，率先遍布山海与天穹，成为龙谱的源头；古灵则留于圣树间，照料其根冠，后世人类与诸多文明种族则由这一谱系繁衍、变化而来。</p>
+<p>这个世界中，魔法的四大干涉域为<a href="https://annals.telysta.com/法则设定/魔法体系/魔法体系/">动热、塑质、波相与拓扑</a>。但是，一切干涉皆有代价，物质不会凭空生成，能量也不会无源转移。</p>
+<footer></footer>
+</template>
+</main>
+<script>
+const color=(el,key)=>getComputedStyle(el).getPropertyValue('--annals-'+key).trim().toUpperCase()
+function lum(hex){
+ return hex.slice(1).match(/../g).reduce((total,n,i)=>{
+ const v=parseInt(n,16)/255
+ return total+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+ },.05)
+}
+function sample(parent,hex,markup){
+ const btn=document.createElement('button')
+ btn.innerHTML=markup
+ btn.onclick=async()=>{let result=hex;try{await navigator.clipboard.writeText(hex);result='已复制 '+hex}catch{}document.querySelector('output').textContent=result}
+ parent.append(btn)
+ return btn
+}
+for(const [key,label] of Object.entries({obsidian:'黑曜石',slate:'石板灰','antique-gold':'古金','pale-gold':'浅金',ivory:'瓷白'})){
+ const hex=color(document.body,key)
+ const btn=sample(document.querySelector('aside'),hex,label+'<code>'+hex+'</code>')
+ btn.style.background=hex
+ btn.style.color=lum(hex)<.22?'var(--annals-ivory)':'var(--annals-obsidian)'
+}
+for(const scheme of ['default','slate']){
+ const page=document.createElement('article')
+ page.dataset.mdColorScheme=scheme
+ page.append(document.querySelector('template').content.cloneNode(true))
+ document.querySelector('section').append(page)
+ page.querySelector('small').textContent=(scheme==='default'?'日读':'夜读')+'　 /　法则设定'
+ const base=lum(color(page,'canvas'))
+ for(const [key,label] of Object.entries({canvas:'纸色',text:'正文','text-muted':'辅助文字',primary:'正文链接'})){
+ const hex=color(page,key),v=lum(hex)
+ sample(page.querySelector('footer'),hex,'<i style="background:'+hex+'"></i>'+label+'<code>'+hex+'</code><code>'+(v===base?'对比度':Math.max(v/base,base/v).toFixed(2)+' ∶ 1')+'</code>')
+ }
+}
+</script></html>

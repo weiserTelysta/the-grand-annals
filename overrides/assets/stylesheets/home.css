@@ -45,22 +45,22 @@ html[data-annals-page="home"] .md-content__inner::before {
 }
 
 .hero-section {
-  --gold: #f2cf91;
+  --gold: var(--annals-pale-gold);
   --hero-image: linear-gradient(#101320,#17111a);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   height: 100vh;
   height: 100dvh;
-  background: linear-gradient(30deg,#090910aa,transparent 55%), var(--hero-image) center 22% / cover;
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  background: linear-gradient(30deg,#18172355,transparent 46%), var(--hero-image) center 22% / cover;
+  font-family: var(--annals-font-body);
 }
 .astrolabe {
-  width: min(44vw, 71vh, 650px);
+  width: min(36vw, 58vh, 520px);
   aspect-ratio: 1;
   position: absolute;
-  bottom: 4%;
-  left: 3%;
+  bottom: 6%;
+  left: 4%;
   container-type: inline-size;
   color: var(--gold);
   text-align: center;
@@ -70,10 +70,10 @@ html[data-annals-page="home"] .md-content__inner::before {
   content: "";
   position: absolute;
   inset: -27%;
-  background: radial-gradient(closest-side,#100d1aee 12%,#110e1cd9 49%,#0e0b17b8 66%,transparent);
+  background: radial-gradient(closest-side,#19172799 0%,#1a192997 49%,#17152475 64%,transparent);
   pointer-events: none;
 }
-.dial { position:absolute; inset:0; width:100%; opacity:.84; pointer-events:none }
+.dial { position:absolute; inset:0; width:100%; opacity:.78; pointer-events:none }
 .needle { opacity:0; transition:transform .46s cubic-bezier(.2,.8,.3,1), opacity .2s }
 .astrolabe:has(.volume:is(:hover,:focus-visible)) .needle { opacity:1 }
 .md-typeset .astrolabe #annals-title {
@@ -83,12 +83,12 @@ html[data-annals-page="home"] .md-content__inner::before {
   transform:translate(-50%,-50%);
   margin:0;
   font-family:var(--annals-font-cover);
-  font-weight:600;
+  font-weight:400;
   line-height:1.25;
-  font-size:10.8cqw;
+  font-size:8.4cqw;
   letter-spacing:.12em;
   padding-left:.12em;
-  color:#fff3d8;
+  color:var(--annals-ivory);
   white-space:nowrap;
   pointer-events:none;
   z-index:1;
@@ -101,13 +101,13 @@ html[data-annals-page="home"] .md-content__inner::before {
   text-decoration:none;
   background:none;
   white-space:nowrap;
-  font-size:clamp(14px,3.35cqw,20px);
+  font-size:clamp(14px,3.4cqw,16px);
   letter-spacing:.1em;
   padding-left:.1em;
   transition:color .25s, text-shadow .25s, scale .25s;
 }
-.hero-enter-link { inset:19% 24%; align-content:space-between; padding-block:6% }
-.hero-insignia img { display:block; width:15cqw; transition:transform .7s }
+.hero-enter-link { inset:19% 24%; align-content:space-between; padding-block:10% }
+.hero-insignia img { display:block; width:9cqw; transition:transform .7s }
 .hero-enter-link span:last-child { letter-spacing:.28em; padding-left:.28em }
 .volume {
   left:calc(50% + 45% * sin(var(--angle)));
@@ -119,23 +119,20 @@ html[data-annals-page="home"] .md-content__inner::before {
 .md-typeset .astrolabe a:is(.volume,.hero-enter-link):is(:hover,:focus-visible) {
   color:white;
   text-shadow:0 0 10px #ffbc53,0 1px 6px black;
-  scale:1.07;
+  scale:1.04;
 }
-.hero-enter-link:is(:hover,:focus-visible) img {transform: rotate(60deg)}
+.hero-enter-link:is(:hover,:focus-visible) img {transform: rotate(90deg)}
 @media (max-aspect-ratio:1/1) {
-  .hero-section {background:linear-gradient(transparent 30%, #090b18c9),var(--hero-image) center top / cover}
-  .astrolabe {width:min(87vw,54vh); left:50%; translate:-50% 0;bottom:max(4%,env(safe-area-inset-bottom))}
+  .hero-section {background:linear-gradient(transparent 30%, #090b1888),var(--hero-image) center top / cover}
+  .astrolabe {width:min(83vw,49vh,490px); left:50%; translate:-50% 0;bottom:max(4%,env(safe-area-inset-bottom))}
 }
 .volume:is(:nth-child(3),:nth-child(7)) {writing-mode:vertical-rl; min-height:60px}
 @media (max-width: 480px), (max-height: 570px) {
   .md-typeset .astrolabe a.volume { letter-spacing:0; padding:0; font-size:13px }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .ecliptic { animation: precession 42s linear infinite }
-  .astrolabe:focus-within .ecliptic, .astrolabe:hover .ecliptic { animation-play-state: paused }
   .dial {animation:align-stars 1.2s cubic-bezier(.2,.8,.25,1) backwards}
   .volume {animation:light-stars .65s .15s backwards}
 }
-@keyframes precession {to {transform:rotate(360deg)}}
 @keyframes align-stars {from {opacity:0; transform:rotate(-20deg) scale(.89)}}
 @keyframes light-stars {from {opacity:0; translate:-50% -30%}}
