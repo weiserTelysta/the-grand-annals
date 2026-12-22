@@ -18,14 +18,14 @@ exclude_docs: |
   assets/images/social-card.png
 
 extra_css:
-  - assets/stylesheets/tokens.css?v=20260908-reading-layout-v22
-  - assets/stylesheets/base.css?v=20260908-reading-layout-v22
-  - assets/stylesheets/components.css?v=20260908-reading-layout-v22
-  - assets/stylesheets/ambient.css?v=20260908-reading-layout-v22
-  - assets/stylesheets/home.css?v=20260908-reading-layout-v22
-  - assets/stylesheets/responsive.css?v=20260908-reading-layout-v22
+  - assets/stylesheets/tokens.css?v=paper-20261222
+  - assets/stylesheets/base.css?v=paper-20261222
+  - assets/stylesheets/components.css?v=paper-20261222
+  - assets/stylesheets/ambient.css?v=paper-20261222
+  - assets/stylesheets/home.css?v=paper-20261222
+  - assets/stylesheets/responsive.css?v=paper-20261222
 
-  - assets/stylesheets/folio.css
+  - assets/stylesheets/folio.css?v=paper-20261222
 
 extra_javascript:
   - assets/javascripts/annals.js?v=20260908-reading-layout-v22

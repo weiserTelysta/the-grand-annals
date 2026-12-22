@@ -8,13 +8,13 @@ site_dir: site/en
 strict: true
 
 extra_css:
-  - assets/stylesheets/tokens.css
-  - assets/stylesheets/base.css
-  - assets/stylesheets/components.css
-  - assets/stylesheets/home.css
-  - assets/stylesheets/responsive.css
+  - assets/stylesheets/tokens.css?v=paper-20261222
+  - assets/stylesheets/base.css?v=paper-20261222
+  - assets/stylesheets/components.css?v=paper-20261222
+  - assets/stylesheets/home.css?v=paper-20261222
+  - assets/stylesheets/responsive.css?v=paper-20261222
 
-  - assets/stylesheets/folio.css
+  - assets/stylesheets/folio.css?v=paper-20261222
 
 extra_javascript:
   - assets/javascripts/annals.js
