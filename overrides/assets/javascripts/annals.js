@@ -325,7 +325,7 @@
   }
 
   const root = document.documentElement;
-  const prefs = {size:"1", face:"serif", focus:"off"};
+  const prefs = {size:"1", focus:"off"};
   try {
     const saved = JSON.parse(localStorage.getItem("annals:reading") || "{}");
     for (const key of Object.keys(prefs)) {
@@ -336,9 +336,9 @@
     const header = document.querySelector(".md-header__inner");
     if (!header || root.dataset.annalsPage === "home") return;
     const labels = ({
-      zh:["阅读设置","字号","小","中","大","字体","宋体","黑体","专注阅读","关","开"],
-      ja:["読書設定","文字サイズ","小","中","大","書体","明朝","ゴシック","集中モード","オフ","オン"],
-      en:["Reading settings","Size","S","M","L","Font","Serif","Sans","Focus","Off","On"]
+      zh:["阅读设置","字号","小","中","大","专注阅读","关","开"],
+      ja:["読書設定","文字サイズ","小","中","大","集中モード","オフ","オン"],
+      en:["Reading settings","Size","S","M","L","Focus","Off","On"]
     })[root.lang.slice(0,2)] || [];
     const existing = header.querySelector(".reader-toggle");
     if (existing) {
@@ -359,7 +359,6 @@
     toggle.setAttribute("aria-controls",panel.id);
     toggle.setAttribute("aria-expanded","false");
     function refresh() {
-      root.dataset.face = prefs.face;
       root.dataset.typeScale = prefs.size;
       root.style.setProperty("--reader-scale", ({"0":.93,"1":1,"2":1.16})[prefs.size] || 1);
       root.toggleAttribute("data-reading-focus",prefs.focus === "on");
@@ -367,7 +366,7 @@
         button.setAttribute("aria-pressed",String(button.value === prefs[button.name]));
       }
     }
-    for (const [name, start, values] of [["size",1,["0","1","2"]],["face",5,["serif","sans"]],["focus",8,["off","on"]]]) {
+    for (const [name, start, values] of [["size",1,["0","1","2"]],["focus",5,["off","on"]]]) {
       const row = document.createElement("div");
       row.setAttribute("role","group");
       row.setAttribute("aria-label",labels[start]);
