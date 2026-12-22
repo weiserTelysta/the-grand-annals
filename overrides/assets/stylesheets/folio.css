@@ -103,3 +103,69 @@ html[data-annals-page="content"] .md-footer-meta {background:var(--annals-canvas
 html[data-annals-page="content"] .md-tabs .md-tabs__link {opacity:1}
 .md-content .md-typeset .index-heading + ul li {line-height:1.72}
 .md-content .md-typeset .index-heading + ul strong {margin-bottom:.24em}
+
+/* The transparent silver engraving on the cover and the night sheet. */
+.hero-insignia img, [data-md-color-scheme=slate] .md-logo img {
+  filter:grayscale(1) brightness(2.7);
+}
+[data-md-color-scheme=default] .md-logo img {filter:brightness(.84)}
+html[data-annals-page=content] .md-header, html[data-annals-page=content] .md-tabs {
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.md-content article.md-typeset > p {max-width:45ic}
+.md-content .md-typeset :is(h1,h2,h3) {text-wrap:pretty}
+.md-content article.md-typeset > :is(p,ol,ul) {line-height:1.88}
+.md-content .md-typeset .headerlink {font-size:.68em}
+.md-sidebar .md-nav__link {color:var(--annals-text-muted)}
+.md-sidebar--secondary .annals-toc-cursor {background:var(--annals-header-gold)}
+.md-sidebar--secondary .md-nav__link--active {color:var(--annals-heading-1)!important}
+.md-sidebar--secondary .md-nav__list .md-nav__list .md-nav__link {font-size:.69rem}
+.md-sidebar .md-nav__title {color:var(--annals-heading-2);font-family:var(--annals-font-display)}
+.md-header .reader-toggle {
+  flex:none;
+  min-width:2rem;
+  height:2rem;
+  color:var(--annals-on-header);
+  font:1rem Georgia,serif;
+  cursor:pointer;
+}
+.reader-toggle:hover, .reader-toggle[aria-expanded=true] {color:var(--annals-header-gold)}
+.reading-controls {
+  position:fixed;
+  inset:calc(var(--annals-header-height) + .25rem) max(.65rem, (100vw - var(--annals-shell-width)) / 2 + .7rem) auto auto;
+  z-index:12;
+  width:min(15rem,calc(100vw - 1.3rem));
+  background:var(--annals-surface);
+  color:var(--annals-text);
+  border-radius:.65rem;
+  padding:.6rem .8rem;
+  box-shadow:0 .4rem 2rem #10152a24;
+  font:.79rem/1.5 var(--annals-font-body);
+}
+.reading-controls div {display:flex;align-items:center;gap:.2rem}
+.reading-controls span {margin-inline-end:auto}
+.reading-controls button {
+  padding:.45rem;
+  min-height:2.2rem;
+  min-width:2.2rem;
+  cursor:pointer;
+  color:var(--annals-text-muted);
+}
+.reading-controls button:is(:hover,[aria-pressed=true]) {
+  color:var(--annals-primary);
+  background:var(--annals-chrome);
+  border-radius:.4rem;
+}
+html[data-face=sans] .md-content article.md-typeset {font-family:var(--annals-font-body)}
+html[data-type-scale] .md-content article.md-typeset {
+  font-size:calc(var(--annals-reading-size) * var(--reader-scale,1));
+  overflow-wrap:anywhere;
+}
+html[data-reading-focus] :is(.annals-dust,.annals-ornament,.md-tabs,.md-path) {visibility:hidden}
+@media(min-width:76.25em) {
+  html[data-reading-focus] .md-sidebar {visibility:hidden}
+}
+@media(min-width:60em) {
+  html[data-reading-focus] .md-sidebar--secondary {visibility:hidden}
+}
