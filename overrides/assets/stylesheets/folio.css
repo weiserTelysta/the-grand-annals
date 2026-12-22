@@ -1,65 +1,105 @@
-html {
-  --midnight:#17182c;
-  --iris:#504063;
-  --honey:#edc37c;
-  --ochre:#93602d;
-  --vellum:#fff3d9;
-}
+/* The illustration keeps its gilding. The page uses the paper and ink roles in tokens.css. */
+html { --honey:#edc37c; --vellum:#fff3d9; }
 .md-header .md-logo img {width:1.5rem;height:1.5rem}
-html[data-annals-page="content"] body[data-md-color-scheme="slate"] {
-  --annals-heading-1:var(--vellum); --annals-heading-2:var(--honey);
-  --md-typeset-a-color:var(--honey); --md-default-bg-color:var(--midnight);
-}
-/* A running head and a small printer's ornament for interior leaves. */
 html[data-annals-page="content"] body[data-md-color-scheme] {
-  --annals-font-display: "Iowan Old Style","Songti SC","Noto Serif CJK SC","Yu Mincho",serif;
-  --annals-reading-leading: 1.97;
-  --annals-reading-size: clamp(.85rem, 1.25vw, .94rem);
-  --folio-rule: color-mix(in srgb, var(--annals-heading-2) 28%,transparent);
+  --annals-font-display:"Iowan Old Style","Songti SC","Noto Serif CJK SC","Yu Mincho",serif;
+  --annals-reading-leading:1.86;
+  --annals-reading-size:clamp(.86rem,1.32vw,.94rem);
+  --annals-tab-indicator:var(--annals-primary);
+  --annals-focus:var(--annals-primary);
+  --md-footer-bg-color:var(--annals-canvas);
+  --md-footer-fg-color:var(--annals-text-muted);
 }
-html[data-annals-page="content"] [data-md-color-scheme="default"] {
-  --annals-heading-1:var(--midnight); --annals-heading-2:var(--iris); --annals-text:#342d29;
-}
-html[data-annals-page="content"] .md-content .md-typeset h1 {
-  position:relative; font-weight:550; font-size:2.1em;
-  letter-spacing:.055em; margin-block:.75rem 1.4rem; padding-bottom:.84rem;
-  border-bottom:1px solid var(--folio-rule);
-}
-html[data-annals-page="content"] .md-content .md-typeset h1::after {
-  position:absolute; content:""; bottom:-4px; left:0; width:7px; height:7px;
-  transform:rotate(45deg); background:var(--ochre);
+.md-tabs .md-tabs__link {font-family:var(--annals-font-display);letter-spacing:.07em}
+.md-content article.md-typeset {font-family:var(--annals-font-display)}
+.md-content .md-typeset h1 {
+  font-size:2.06em;
+  font-weight:600;
+  letter-spacing:.075em;
+  margin-block:.75rem 1.05rem;
 }
 .md-content .md-typeset h2 {
-  font-weight:580; font-size:1.46em; letter-spacing:.04em;
-  display:flex; gap:.6em; align-items:center; flex-wrap:wrap;
+  font-weight:600;
+  font-size:1.42em;
+  letter-spacing:.045em;
+  margin-block:1.65em .55em;
 }
-.md-content .md-typeset h2::before{content:""; height:1px; width:1.7em; background:var(--ochre)}
-.md-content .md-typeset p{letter-spacing:.022em; text-wrap:pretty}
-.md-content .md-typeset blockquote{
-  font-family:var(--annals-font-display);padding:.45em 1em;
-  border-inline-start:2px solid var(--folio-rule);background:none;font-size:1.04em;
+.md-content .md-typeset h4 {font-size:1.08em}
+.md-content .md-typeset h3 {font-size:1.2em;margin-block:1.28em .4em}
+.md-content .md-typeset p {letter-spacing:.015em;text-wrap:pretty;margin-bottom:.88em}
+.md-content .md-typeset blockquote {
+  font-family:inherit;
+  padding:.15em 1.25em;
+  border-inline-start:2px solid color-mix(in srgb,var(--annals-header-gold) 38%,transparent);
+  background:none;
 }
-.md-content .md-typeset li{padding-inline-start:.24em}
-.edition-note{margin-top:3em;border-top:1px solid var(--folio-rule);padding-top:1em;font-size:.78em}
-@media(prefers-reduced-motion:no-preference) {
-  .md-content__inner:not(:has(.hero-section)){animation:annals-enter .18s ease-out}
-  @keyframes annals-enter{from{opacity:.4;transform:translateY(.4rem)}}
+.md-content .md-typeset blockquote > p:last-child {margin-bottom:0}
+.edition-note {margin-top:2.4rem;color:var(--annals-text-muted);font-size:.78rem}
+.md-content .md-typeset :is(.reading-heading,.catalog-heading,.index-heading,.topic-heading) + :is(ol,ul) {
+  margin-block:.65rem 1.6rem;
 }
-@media(max-width:640px){.md-content .md-typeset h2::before{width:.75em}}
-
-/* Keep the reference navigation compact while giving long passages a book face. */
-.md-content article.md-typeset :is(h1,h2,h3,.related-entry__title),
-.md-content article.md-typeset > :is(p,blockquote,ol,ul) {
-  font-family:var(--annals-font-display);
+.md-content .md-typeset .reading-heading + ol > li {
+  padding:.55rem 0 .55rem 2.6rem;
 }
-.md-content article.md-typeset > p {line-height:1.98;max-width:44ic}
-.md-content .related-entries {margin-top:3.1rem;border-top:1px solid var(--folio-rule);gap:.35rem 1.6rem}
+.md-content .md-typeset .reading-heading + ol > li::before {
+  content:counter(reading-step,upper-roman);
+  font:italic 1.04rem/1.5 Georgia,serif;
+  color:var(--annals-header-gold);
+  top:.55rem;
+  left:0;
+}
+.md-content .md-typeset :is(.reading-heading,.catalog-heading,.topic-heading) + :is(ol,ul) strong {
+  font-size:1em;
+}
+.md-content .md-typeset :is(.reading-heading,.catalog-heading,.topic-heading) + :is(ol,ul) strong a {
+  font-weight:550;
+}
+.md-content .md-typeset .topic-heading + ul > li {padding-block:.5rem}
+@media(min-width:760px) {
+  .md-content .md-typeset .reading-heading + ol {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:1.45rem;
+  }
+  .md-content .md-typeset .reading-heading + ol > li {padding:0}
+  .md-content .md-typeset .reading-heading + ol > li::before {
+    display:block;
+    position:static;
+    margin-bottom:.25rem;
+  }
+}
+.md-content .related-entries {margin-top:2.4rem;gap:.35rem 1.6rem}
 .md-content .related-entry {
-  position:relative; background:none; padding:.5rem 1.5rem .5rem 0;
-  align-content:end; border-radius:0; border:0; border-bottom:1px solid var(--folio-rule)
+  position:relative;
+  background:none;
+  padding:.5rem 1.5rem .5rem 0;
+  align-content:end;
+  border:0;
 }
-.md-content .related-entry::after{content:"→";position:absolute;right:.2em;bottom:.65em;color:var(--annals-heading-2)}
-.md-content .related-entry:hover{border-color:var(--annals-heading-2)}
-.md-content .related-entry__title{font-size:1.06em;letter-spacing:.05em}
+.md-content .related-entry::after {
+  content:"→";
+  position:absolute;
+  right:.2em;
+  bottom:.65em;
+  color:var(--annals-primary);
+}
+.md-content .related-entry__title {font-size:1.06em;letter-spacing:.05em}
 .md-content .md-path__link {letter-spacing:.04em}
-.md-header .md-header__title{font-family:var(--annals-font-display);letter-spacing:.09em}
+.md-header .md-header__title {font-family:var(--annals-font-display);letter-spacing:.09em}
+@media(prefers-reduced-motion:no-preference) {
+  .md-content__inner:not(:has(.hero-section)){animation:annals-enter .24s ease-out}
+  @keyframes annals-enter {from{opacity:.35;transform:translateY(.56rem)}}
+}
+
+.md-content .md-typeset hr {
+  border:0;
+  margin:1.8em auto;
+  width:3rem;
+  height:.6rem;
+  background:radial-gradient(circle,currentColor 1.3px,transparent 1.7px) center/1rem 100%;
+  color:var(--annals-header-gold);
+}
+html[data-annals-page="content"] .md-footer-meta {background:var(--annals-canvas)}
+html[data-annals-page="content"] .md-tabs .md-tabs__link {opacity:1}
+.md-content .md-typeset .index-heading + ul li {line-height:1.72}
+.md-content .md-typeset .index-heading + ul strong {margin-bottom:.24em}
