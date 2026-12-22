@@ -62,47 +62,6 @@
     margin-inline: 0;
   }
 
-  .hero-section {
-    padding:
-      max(0.9rem, env(safe-area-inset-top))
-      max(1rem, env(safe-area-inset-right))
-      max(1.2rem, env(safe-area-inset-bottom))
-      max(1rem, env(safe-area-inset-left));
-  }
-
-  .hero-section::before {
-    background-position: 38% center;
-  }
-
-  .hero-content {
-    max-width: 100%;
-  }
-
-  .hero-kicker {
-    margin-bottom: 0.8rem !important;
-  }
-
-  .md-typeset .epic-title {
-    font-size: clamp(2.25rem, 11vw, 2.8rem);
-    letter-spacing: 0.055em;
-    max-width: 100%;
-    padding-left: 0.04em;
-  }
-
-  .epic-subtitle {
-    font-size: 0.8rem;
-    letter-spacing: 0.012em;
-    margin: 1.1rem 0 0.95rem !important;
-    max-width: min(21rem, 100%) !important;
-  }
-
-  .hero-actions {
-    gap: 1rem;
-  }
-
-  .hero-enter-link {
-    font-size: 0.94rem;
-  }
 }
 
 @media screen and (min-width: 48.01em) and (max-width: 76.234375em) {
@@ -114,12 +73,6 @@
     padding-inline:
       max(var(--annals-gutter), env(safe-area-inset-left))
       max(var(--annals-gutter), env(safe-area-inset-right));
-  }
-}
-
-@media screen and (max-width: 23.5em) {
-  .md-typeset .epic-title {
-    font-size: 2.08rem;
   }
 }
 
@@ -135,11 +88,6 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .has-js .hero-content {
-    opacity: 1;
-    transform: none;
   }
 
   ::view-transition-group(*),

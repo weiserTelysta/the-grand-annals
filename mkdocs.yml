@@ -22,13 +22,13 @@ extra_css:
   - assets/stylesheets/base.css?v=silver-3
   - assets/stylesheets/components.css?v=silver-3
   - assets/stylesheets/ambient.css?v=silver-3
-  - assets/stylesheets/home.css?v=silver-3
-  - assets/stylesheets/responsive.css?v=silver-3
+  - assets/stylesheets/home.css?v=atlas-5
+  - assets/stylesheets/responsive.css?v=atlas-5
 
   - assets/stylesheets/folio.css?v=reading-4
 
 extra_javascript:
-  - assets/javascripts/annals.js?v=reading-4
+  - assets/javascripts/annals.js?v=atlas-5
   - assets/javascripts/ambient.js?v=20260908-reading-layout-v22
 
 theme:
