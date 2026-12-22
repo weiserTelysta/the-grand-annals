@@ -2,8 +2,8 @@
 html { --honey:#edc37c; --vellum:#fff3d9; }
 .md-header .md-logo img {width:1.5rem;height:1.5rem}
 html[data-annals-page="content"] body[data-md-color-scheme] {
-  --annals-font-display:"Iowan Old Style","Songti SC","Noto Serif CJK SC","Yu Mincho",serif;
-  --annals-reading-leading:1.82;
+  --annals-font-display:var(--annals-font-body);
+  --annals-reading-leading:1.86;
   --annals-reading-size:clamp(.8rem,.75rem + .12vw,.86rem);
   --annals-tab-indicator:var(--annals-primary);
   --annals-focus:var(--annals-primary);
@@ -23,19 +23,19 @@ html[data-annals-page="content"] body[data-md-color-scheme] {
   font-display:swap;
 }
 .md-content article.md-typeset {font-family:system-ui,sans-serif}
-.md-content article.md-typeset:lang(zh) {font-family:"Annals SC",var(--annals-font-body)}
+.md-content article.md-typeset:lang(zh) {font-family:var(--annals-font-body)}
 .md-content article.md-typeset:lang(ja) {
   font-family:"Annals JP","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;
 }
 .md-content .md-typeset h1 {
-  font-size:2.06em;
+  font-size:1.86em;
   font-weight:600;
   letter-spacing:.075em;
   margin-block:.75rem 1.05rem;
 }
 .md-content .md-typeset h2 {
   font-weight:600;
-  font-size:1.42em;
+  font-size:1.36em;
   letter-spacing:.045em;
   margin-block:1.65em .55em;
 }
@@ -58,7 +58,7 @@ html[data-annals-page="content"] body[data-md-color-scheme] {
 }
 .md-content .md-typeset .reading-heading + ol > li::before {
   content:counter(reading-step,upper-roman);
-  font:italic 1.04rem/1.5 Georgia,serif;
+  font:italic 1.04rem/1.5 var(--annals-font-body);
   color:var(--annals-header-gold);
   top:.55rem;
   left:0;
@@ -119,11 +119,12 @@ html[data-annals-page="content"] .md-tabs .md-tabs__link {opacity:1}
 .md-content .md-typeset .index-heading + ul li {line-height:1.72}
 .md-content .md-typeset .index-heading + ul strong {margin-bottom:.24em}
 
-/* The transparent silver engraving on the cover and the night sheet. */
-.hero-insignia img, [data-md-color-scheme=slate] .md-logo img {
-  filter:grayscale(1) brightness(2.7);
+[data-md-color-scheme=slate] .md-logo img {content:url("../brand/annals-symbol-reverse.svg")}
+.md-typeset :is(p,li) a[href]:not([class]) {
+  text-decoration:underline;
+  text-underline-offset:.22em;
+  text-decoration-color:color-mix(in srgb,var(--annals-antique-gold) 68%,transparent);
 }
-[data-md-color-scheme=default] .md-logo img {filter:brightness(.84)}
 html[data-annals-page=content] .md-header, html[data-annals-page=content] .md-tabs {
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
@@ -142,7 +143,7 @@ html[data-annals-page=content] .md-header, html[data-annals-page=content] .md-ta
   min-width:2rem;
   height:2rem;
   color:var(--annals-on-header);
-  font:1rem Georgia,serif;
+  font:1rem var(--annals-font-body);
   cursor:pointer;
 }
 .reader-toggle:hover, .reader-toggle[aria-expanded=true] {color:var(--annals-header-gold)}
@@ -192,3 +193,4 @@ html[data-reading-focus] :is(.annals-dust,.annals-ornament,.md-tabs,.md-path) {v
   .md-path__link {white-space:nowrap}
 }
 .md-content article.md-typeset > blockquote {max-width:44ic}
+.md-typeset .hero-insignia img {box-shadow:none;border-radius:0;}
