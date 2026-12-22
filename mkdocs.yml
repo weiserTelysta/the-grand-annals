@@ -32,8 +32,8 @@ extra_javascript:
   - assets/javascripts/ambient.js?v=20260908-reading-layout-v22
 
 theme:
-  logo: assets/images/life-flower.svg
-  favicon: assets/images/life-flower.svg
+  logo: assets/images/life-flower.svg?v=3
+  favicon: assets/images/life-flower.svg?v=3
   name: material
   language: zh
   font: false
