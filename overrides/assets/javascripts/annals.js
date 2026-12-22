@@ -473,11 +473,15 @@ window.addEventListener("click", (event) => {
         path === "/" || path === location.pathname || warmed.has(path) ||
         edition(path) !== edition(location.pathname)) return;
     warmed.add(path);
-    fetch(path, {mode:"same-origin", redirect:"error", priority:"low"})
-      .then(response => {
-        if (!response.ok) warmed.delete(path);
-        return response.arrayBuffer();
-      }).catch(() => warmed.delete(path));
+    // Match Material's blob XHR. WebKit can fetch the HTML twice if
+    // a Fetch API request precedes the router's XMLHttpRequest.
+    const request = new XMLHttpRequest();
+    request.open("GET", path);
+    request.responseType = "blob";
+    request.addEventListener("loadend", () => {
+      if (request.status !== 200) warmed.delete(path);
+    });
+    request.send();
   }
   for (const type of ["pointerover", "focusin", "pointerdown"]) {
     document.addEventListener(type, warm, {passive:true});
