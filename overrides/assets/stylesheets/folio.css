@@ -3,15 +3,30 @@ html { --honey:#edc37c; --vellum:#fff3d9; }
 .md-header .md-logo img {width:1.5rem;height:1.5rem}
 html[data-annals-page="content"] body[data-md-color-scheme] {
   --annals-font-display:"Iowan Old Style","Songti SC","Noto Serif CJK SC","Yu Mincho",serif;
-  --annals-reading-leading:1.86;
-  --annals-reading-size:clamp(.86rem,1.32vw,.94rem);
+  --annals-reading-leading:1.82;
+  --annals-reading-size:clamp(.8rem,.75rem + .12vw,.86rem);
   --annals-tab-indicator:var(--annals-primary);
   --annals-focus:var(--annals-primary);
   --md-footer-bg-color:var(--annals-canvas);
   --md-footer-fg-color:var(--annals-text-muted);
 }
 .md-tabs .md-tabs__link {font-family:var(--annals-font-display);letter-spacing:.07em}
-.md-content article.md-typeset {font-family:var(--annals-font-display)}
+/* Load one local edition subset for prose only. Native fonts cover future additions. */
+@font-face {
+  font-family:"Annals SC";
+  src:url("../fonts/noto-sans-sc-reading.woff2") format("woff2");
+  font-display:swap;
+}
+@font-face {
+  font-family:"Annals JP";
+  src:url("../fonts/noto-sans-jp-reading.woff2") format("woff2");
+  font-display:swap;
+}
+.md-content article.md-typeset {font-family:system-ui,sans-serif}
+.md-content article.md-typeset:lang(zh) {font-family:"Annals SC",var(--annals-font-body)}
+.md-content article.md-typeset:lang(ja) {
+  font-family:"Annals JP","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;
+}
 .md-content .md-typeset h1 {
   font-size:2.06em;
   font-weight:600;
@@ -26,7 +41,7 @@ html[data-annals-page="content"] body[data-md-color-scheme] {
 }
 .md-content .md-typeset h4 {font-size:1.08em}
 .md-content .md-typeset h3 {font-size:1.2em;margin-block:1.28em .4em}
-.md-content .md-typeset p {letter-spacing:.015em;text-wrap:pretty;margin-bottom:.88em}
+.md-content .md-typeset p {letter-spacing:.008em;text-wrap:pretty;margin-bottom:.88em}
 .md-content .md-typeset blockquote {
   font-family:inherit;
   padding:.15em 1.25em;
@@ -113,9 +128,9 @@ html[data-annals-page=content] .md-header, html[data-annals-page=content] .md-ta
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
 }
-.md-content article.md-typeset > p {max-width:45ic}
+.md-content article.md-typeset > p {max-width:44ic}
 .md-content .md-typeset :is(h1,h2,h3) {text-wrap:pretty}
-.md-content article.md-typeset > :is(p,ol,ul) {line-height:1.88}
+.md-content article.md-typeset > :is(p,ol,ul) {line-height:var(--annals-reading-leading)}
 .md-content .md-typeset .headerlink {font-size:.68em}
 .md-sidebar .md-nav__link {color:var(--annals-text-muted)}
 .md-sidebar--secondary .annals-toc-cursor {background:var(--annals-header-gold)}
@@ -157,7 +172,6 @@ html[data-annals-page=content] .md-header, html[data-annals-page=content] .md-ta
   background:var(--annals-chrome);
   border-radius:.4rem;
 }
-html[data-face=sans] .md-content article.md-typeset {font-family:var(--annals-font-body)}
 html[data-type-scale] .md-content article.md-typeset {
   font-size:calc(var(--annals-reading-size) * var(--reader-scale,1));
   overflow-wrap:anywhere;
@@ -169,3 +183,12 @@ html[data-reading-focus] :is(.annals-dust,.annals-ornament,.md-tabs,.md-path) {v
 @media(min-width:60em) {
   html[data-reading-focus] .md-sidebar--secondary {visibility:hidden}
 }
+
+/* The title just below the path already identifies the current page. */
+@media (max-width: 48em) {
+  .md-path__item[aria-current=page] {display:none}
+  .md-path__list {flex-wrap:wrap;row-gap:.25rem}
+  .md-path__item {flex:none;max-width:100%}
+  .md-path__link {white-space:nowrap}
+}
+.md-content article.md-typeset > blockquote {max-width:44ic}
