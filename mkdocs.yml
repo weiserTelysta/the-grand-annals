@@ -18,22 +18,22 @@ exclude_docs: |
   assets/images/social-card.png
 
 extra_css:
-  - assets/stylesheets/tokens.css?v=silver-3
+  - assets/stylesheets/tokens.css?v=aurea-1
   - assets/stylesheets/base.css?v=silver-3
   - assets/stylesheets/components.css?v=silver-3
   - assets/stylesheets/ambient.css?v=silver-3
-  - assets/stylesheets/home.css?v=atlas-5
+  - assets/stylesheets/home.css?v=aurea-1
   - assets/stylesheets/responsive.css?v=atlas-5
 
-  - assets/stylesheets/folio.css?v=reading-4
+  - assets/stylesheets/folio.css?v=aurea-1
 
 extra_javascript:
   - assets/javascripts/annals.js?v=atlas-5
   - assets/javascripts/ambient.js?v=20260908-reading-layout-v22
 
 theme:
-  logo: assets/images/life-flower.svg?v=3
-  favicon: assets/images/life-flower.svg?v=3
+  logo: assets/brand/annals-symbol-ink.svg
+  favicon: assets/brand/favicon.ico
   name: material
   language: zh
   font: false
