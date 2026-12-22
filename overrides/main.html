@@ -6,9 +6,11 @@
   {% elif page.meta and page.meta.annals_cover %}
     <title>{{ config.site_name }}｜原创幻想世界观与架空文明纪年</title>
   {% elif page.is_homepage %}
-    <title>{{ config.site_name }}</title>
+    <title>{{ config.site_name }} · {{ '幻想世界の年代記' if config.theme.language == 'ja' else 'A fantasy chronicle by Weiser' }}</title>
   {% else %}
-    {{ super() }}
+    {% set native_title = page.meta.title | d(page.title, true) %}
+    {% set section = page.parent.title if page.parent and page.parent.title != native_title else '' %}
+    <title>{{ native_title | striptags | e }}{% if section %} · {{ section | striptags | e }}{% endif %}｜{{ config.site_name | e }}</title>
   {% endif %}
 {% endblock %}
 
@@ -17,6 +19,14 @@
     {{ super() }}
   {% if annals_lead_page %}</div>{% endif %}
   {% include "partials/related.html" %}
+  {% if page and page.file and page.file.src_uri == "开始阅读/index.md" %}
+    <aside class="edition-note">译本选读　<a href="https://annals.telysta.com/en/" lang="en">English</a>　<a href="https://annals.telysta.com/ja/" lang="ja">日本語</a></aside>
+  {% endif %}
+  {% if editions and config.theme.language != 'zh' %}
+    <aside class="edition-note">
+      <a href="{{ editions['zh-CN'] }}">{{ '中国語原文からの翻訳・原文を読む' if config.theme.language == 'ja' else 'Translated from Chinese · Read the original' }}</a>
+    </aside>
+  {% endif %}
 {% endblock %}
 
 {% block footer %}

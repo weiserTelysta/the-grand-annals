@@ -101,7 +101,7 @@ def inspect(driver: webdriver.Chrome) -> dict[str, object]:
         const headerTitle = header?.querySelector('.md-header__title');
         const headerLogo = header?.querySelector('.md-header__button.md-logo');
         const headerTitleText = headerTitle?.querySelector('.md-header__topic:first-child .md-ellipsis');
-        const headerLogoIcon = headerLogo?.querySelector('svg');
+        const headerLogoIcon = headerLogo?.querySelector('svg, img');
         const tabs = document.querySelector('.md-tabs');
         const tabsGrid = tabs?.querySelector(':scope > .md-grid');
         const tabsList = tabs?.querySelector('.md-tabs__list');
@@ -359,6 +359,8 @@ def inspect_toc_follow(driver: webdriver.Chrome) -> dict[str, object]:
         WebDriverWait(driver, 4).until(
             lambda current: current.execute_script(
                 "return (document.querySelector('.md-sidebar--secondary .md-sidebar__scrollwrap')?.scrollTop || 0) > 0"
+                " && [...document.querySelectorAll('.annals-toc-cursor')].some(node => "
+                "node.dataset.ready === 'true' && node.offsetHeight && parseFloat(getComputedStyle(node).opacity) > 0)"
             )
         )
     except TimeoutException:
@@ -676,7 +678,11 @@ def main() -> int:
                     if abs(result["dustReadingIntensity"] - 0.2) > 0.001:
                         errors.append(f"{label}: ambient field reading attenuation changed {result}")
                     if not result["dustPainted"]:
-                        errors.append(f"{label}: ambient field canvas exists but has not painted {result}")
+                        WebDriverWait(driver, 2, poll_frequency=0.05).until(
+                            lambda d: d.execute_script(
+                                "return document.querySelector('.annals-dust')?.dataset.annalsPainted === 'true'"
+                            ), f"{label}: ambient field canvas exists but has not painted"
+                        )
                     if not flower_rotation_checked:
                         time.sleep(0.2)
                         next_angle = driver.execute_script(

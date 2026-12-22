@@ -1,7 +1,7 @@
-site_name: "The Grand Annals"
+site_name: "龍冠枯栄"
 site_url: https://annals.telysta.com/ja/
 site_author: "Weiser"
-site_description: "The reserved Japanese edition of The Grand Annals."
+site_description: "帝国の興亡と世界の法則、人々の生涯をたどる幻想年代記。"
 
 docs_dir: docs/ja
 site_dir: site/ja
@@ -14,17 +14,27 @@ extra_css:
   - assets/stylesheets/home.css
   - assets/stylesheets/responsive.css
 
+  - assets/stylesheets/folio.css
+
 extra_javascript:
   - assets/javascripts/annals.js
 
 nav:
-  - Home: index.md
+  - 扉: index.md
+  - 世界: world/index.md
+  - 人物: human/index.md
 
 theme:
+  logo: assets/images/weiser-bloom.svg
+  favicon: assets/images/weiser-bloom.svg
   name: material
+  font: false
   language: ja
   custom_dir: overrides
   features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tabs
     - navigation.path
     - navigation.top
     - search.suggest
@@ -47,22 +57,15 @@ theme:
 
 extra:
   generator: false
-  alternate:
-    - name: 简体中文
-      link: /
-      lang: zh
-    - name: English
-      link: /en/
-      lang: en
-    - name: 日本語
-      link: /ja/
-      lang: ja
-
 plugins:
-  - search
+  - search:
+      lang: ja
 
 markdown_extensions:
   - attr_list
   - md_in_html
   - toc:
       permalink: true
+
+hooks:
+  - tools/editions.py

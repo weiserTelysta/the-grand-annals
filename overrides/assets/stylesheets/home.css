@@ -249,3 +249,52 @@ body.time-afternoon .hero-section::before {
     margin-block: 0.9rem 0.75rem !important;
   }
 }
+
+/* Keep the faces and the observatory in the open part of the cover. */
+html[data-annals-page="home"] .hero-section {
+  justify-items:start;
+  align-items:end;
+  padding: 0 8vw max(9vh,48px);
+  text-align:left;
+}
+html[data-annals-page="home"] .hero-section::before {
+  background-image: linear-gradient(12deg,#080b15 0%,rgba(9,11,22,.87) 16%,rgba(12,12,22,.26) 49%,transparent 76%),
+    linear-gradient(95deg,rgba(10,10,19,.45),transparent 62%), var(--hero-image);
+}
+.hero-section .hero-content {width:fit-content;align-items:flex-start}
+.hero-section .hero-insignia {width:155px;color:var(--honey);margin-bottom:10px}
+.hero-section .hero-insignia img {display:block;width:clamp(48px,8vh,80px);height:auto}
+.hero-section .hero-kicker {
+  font: 400 clamp(13px,1.23vw,19px)/1.6 Baskerville,Georgia,serif;
+  letter-spacing:.25em;color:#f3d6a5;margin-bottom:1rem!important
+}
+html[data-annals-page="home"] .md-typeset h1.epic-title {
+  font:600 clamp(58px,min(7.35vw,12vh),126px)/1.18 var(--annals-font-cover);
+  padding:0;letter-spacing:.14em;color:var(--vellum);border:0;margin:0 0 0 -.05em!important
+}
+.hero-section .epic-subtitle {
+  font:400 clamp(16px,1.24vw,22px)/2 var(--annals-font-body);
+  margin:clamp(16px,3vh,40px) 0!important;letter-spacing:.09em;color:#efe4d3
+}
+.hero-section .hero-enter-link {
+  font:500 17px/1.5 var(--annals-font-body);letter-spacing:.24em;
+  color:var(--honey)!important;gap:1.2rem;padding:0
+}
+.hero-section .hero-enter-link::after {
+  position:static;opacity:1;width:80px;height:10px;transform:none;
+  background:linear-gradient(currentColor,currentColor) left center/100% 1px no-repeat,
+    linear-gradient(45deg,transparent 44%,currentColor 46% 54%,transparent 56%) right top/6px 6px no-repeat;
+  transition:translate .32s ease
+}
+.hero-section .hero-enter-link:hover::after {translate:10px}
+@media (max-width:760px) {
+  html[data-annals-page="home"] .hero-section {padding:0 7vw max(7vh,32px)}
+  .hero-section .hero-insignia {width:120px}
+  html[data-annals-page="home"] .md-typeset h1.epic-title {font-size:clamp(42px,13vw,76px)}
+  .hero-section .epic-subtitle {font-size:clamp(13px,3.6vw,17px);letter-spacing:.04em}
+}
+@media(max-height:530px) {
+  .hero-section .hero-insignia {display:none}
+  html[data-annals-page="home"] .hero-section {padding:24px 7vw}
+  .hero-section .epic-subtitle {margin:10px 0!important}
+}

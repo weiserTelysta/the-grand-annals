@@ -1,7 +1,7 @@
 site_name: "The Grand Annals"
 site_url: https://annals.telysta.com/en/
 site_author: "Weiser"
-site_description: "The future English edition of The Grand Annals."
+site_description: "An original fantasy chronicle of empires, the laws of the world and individual lives."
 
 docs_dir: docs/en
 site_dir: site/en
@@ -14,6 +14,8 @@ extra_css:
   - assets/stylesheets/home.css
   - assets/stylesheets/responsive.css
 
+  - assets/stylesheets/folio.css
+
 extra_javascript:
   - assets/javascripts/annals.js
 
@@ -23,10 +25,15 @@ nav:
   - People: human/index.md
 
 theme:
+  logo: assets/images/weiser-bloom.svg
+  favicon: assets/images/weiser-bloom.svg
   name: material
+  font: false
   language: en
   custom_dir: overrides
   features:
+    - navigation.instant
+    - navigation.instant.progress
     - navigation.tabs
     - navigation.sections
     - navigation.path
@@ -53,16 +60,9 @@ theme:
 
 extra:
   generator: false
-  alternate:
-    - name: 简体中文
-      link: /
-      lang: zh
-    - name: English
-      link: /en/
-      lang: en
-
 plugins:
-  - search
+  - search:
+      lang: en
 
 markdown_extensions:
   - attr_list
@@ -72,3 +72,6 @@ markdown_extensions:
   - pymdownx.details
   - toc:
       permalink: true
+
+hooks:
+  - tools/editions.py

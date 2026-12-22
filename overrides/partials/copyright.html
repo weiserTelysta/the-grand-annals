@@ -5,13 +5,13 @@
        href="{{ config.extra.author_url or 'https://telysta.com/' }}"
        target="_blank"
        rel="me noopener noreferrer"
-       aria-label="访问 {{ config.site_author or 'Weiser' }} 的个人网站（在新标签页打开）">{{ config.site_author or "Weiser" }}</a>
+       aria-label="{{ config.site_author }} · Telysta">{{ config.site_author or "Weiser" }}</a>
     <span aria-hidden="true">·</span>
     {{ config.copyright or "The Grand Annals" }}
   </div>
   <div class="md-copyright__license">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener">
-      基于 CC BY-NC-SA 4.0 许可发布
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.{{ config.theme.language }}" target="_blank" rel="noopener">
+      {{ '基于 CC BY-NC-SA 4.0 许可发布' if config.theme.language == 'zh' else 'CC BY-NC-SA 4.0' }}
     </a>
   </div>
 </div>

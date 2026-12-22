@@ -6,12 +6,12 @@
 {% endif %}
 {% set trail = page.ancestors | reverse | list %}
 {% if nav.homepage or trail %}
-  <nav class="md-path" aria-label="面包屑" {{ hidden }}>
+  <nav class="md-path" aria-label="{{ {'zh':'面包屑','ja':'パンくず','en':'Breadcrumbs'}[config.theme.language] }}" {{ hidden }}>
     <ol class="md-path__list">
       {% if nav.homepage and page != nav.homepage %}
         <li class="md-path__item">
           <a href="{{ nav.homepage.url | url }}" class="md-path__link">
-            <span class="md-ellipsis">首页</span>
+            <span class="md-ellipsis">{{ {'zh':'首页','ja':'扉','en':'Home'}[config.theme.language] }}</span>
           </a>
         </li>
       {% endif %}

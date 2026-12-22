@@ -38,6 +38,9 @@ jobs:
       - name: Validate generated site
         run: python tools/validate_site.py site
 
+      - name: Build and verify independent editions
+        run: python tools/build_editions.py
+
       - name: Validate responsive layout
         shell: bash
         run: |

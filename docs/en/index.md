@@ -1,10 +1,10 @@
 ---
 title: The Grand Annals
-description: The English edition is in preparation.
+description: A reader’s introduction to Weiser’s fantasy chronicle of empires, the laws of the world and the lives that give history its shape.
 ---
 
 # The Grand Annals
 
-The English edition is in preparation. The complete and canonical edition is currently published in Simplified Chinese.
+Open a forgotten chronicle. In the last light of an empire, follow the rivers and mountains, the rise of civilizations and the lives of those who made them.
 
-[Read the Chinese edition](https://annals.telysta.com/)
+Begin with [the children of the dragon and the tree](world/index.md), or turn to [the lives of House 塞勒林](human/index.md). The [Chinese reading guide](https://annals.telysta.com/开始阅读/) leads further into magic, geography and history.
