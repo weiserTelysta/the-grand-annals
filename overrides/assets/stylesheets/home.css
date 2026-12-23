@@ -47,15 +47,21 @@ html[data-annals-page="home"] .md-content__inner::before {
 .hero-section {
   --gold: var(--annals-pale-gold);
   --antique: var(--annals-antique-gold);
-  --hero-image: linear-gradient(#121118,#19151c);
+  --hero-image: linear-gradient(#121118, #19151c);
+  --cover-pad-x: clamp(22px, 4.6vw, 68px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   height: 100vh;
   height: 100dvh;
-  background: var(--hero-image) center 22% / cover;
-  font-family: var(--annals-font-cover);
+  background: var(--hero-image) center 22% / cover no-repeat;
+  font-family: var(--annals-font-body);
+  color: #f6efe4;
 }
+
+/* Cinematic directional lighting: lets the full painting breathe while softly anchoring the lower-left folio and bottom index. */
 .hero-section::before {
   content: "";
   position: absolute;
@@ -63,192 +69,320 @@ html[data-annals-page="home"] .md-content__inner::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 58% 68% at 22% 72%, rgba(16, 14, 21, 0.74) 0%, rgba(18, 15, 22, 0.36) 46%, transparent 78%),
-    linear-gradient(180deg, rgba(14, 12, 18, 0.16) 0%, transparent 22%, transparent 74%, rgba(14, 12, 18, 0.42) 100%);
+    linear-gradient(
+      180deg,
+      rgba(13, 12, 18, 0.56) 0%,
+      rgba(13, 12, 18, 0.22) 9%,
+      rgba(13, 12, 18, 0) 20%,
+      rgba(13, 12, 18, 0) 46%,
+      rgba(14, 12, 19, 0.58) 74%,
+      rgba(13, 11, 18, 0.92) 100%
+    ),
+    radial-gradient(
+      ellipse 56% 52% at 14% 78%,
+      rgba(15, 13, 21, 0.64) 0%,
+      rgba(15, 13, 21, 0.28) 54%,
+      transparent 82%
+    );
 }
-.astrolabe {
-  width: min(37vw, 60vh, 536px);
-  aspect-ratio: 1;
-  position: absolute;
-  bottom: 5.5%;
-  left: 4.5%;
+
+.hero-masthead,
+.hero-folio,
+.hero-volumes {
+  position: relative;
   z-index: 1;
-  container-type: inline-size;
-  color: var(--gold);
-  text-align: center;
 }
-.astrolabe::before {
-  content: "";
-  position: absolute;
-  inset: -14%;
-  background: radial-gradient(
-    circle,
-    rgba(19, 16, 24, 0.68) 0%,
-    rgba(19, 16, 24, 0.52) 34%,
-    rgba(18, 15, 23, 0.24) 58%,
-    rgba(18, 15, 23, 0) 78%
-  );
+
+/* Row 1: Quiet architectural masthead */
+.hero-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 2.8vh, 32px) var(--cover-pad-x) 0;
   pointer-events: none;
 }
-.dial {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: .9;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 6px rgba(10, 8, 14, 0.72));
-}
-.needle {
-  opacity: 0;
-  transition: transform .48s cubic-bezier(.2,.8,.3,1), opacity .24s ease;
-  filter: drop-shadow(0 0 6px rgba(237, 209, 154, 0.45));
-}
-.astrolabe:has(.volume:is(:hover,:focus-visible)) .needle { opacity: 1 }
-.md-typeset .astrolabe .hero-kicker {
-  position: absolute;
-  top: 40.5%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  margin: 0;
+
+.hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
   font-family: var(--annals-font-roman);
-  font-weight: 400;
-  font-size: clamp(9.5px, 2.35cqw, 12px);
-  letter-spacing: .34em;
-  padding-left: .34em;
-  color: rgba(237, 209, 154, 0.78);
-  text-shadow: 0 1px 6px rgba(10, 8, 14, 0.85);
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 1;
+  font-size: clamp(11px, 0.85vw, 13px);
+  letter-spacing: 0.3em;
+  color: rgba(248, 236, 212, 0.94);
+  text-shadow: 0 1px 10px rgba(8, 6, 12, 0.95), 0 0 16px rgba(8, 6, 12, 0.72);
 }
-.md-typeset .astrolabe #annals-title {
-  position: absolute;
-  top: 50.5%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+
+.md-typeset .hero-brand img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 6px rgba(8, 6, 12, 0.7));
+}
+
+.hero-colophon {
+  font-family: var(--annals-font-roman);
+  font-size: clamp(10.5px, 0.8vw, 12px);
+  letter-spacing: 0.28em;
+  color: rgba(237, 209, 154, 0.66);
+  text-shadow: 0 1px 10px rgba(8, 6, 12, 0.8);
+}
+
+/* Row 2: Asymmetric literary title plaque in the painting's lower-left negative space */
+.hero-folio {
+  align-self: end;
+  justify-self: start;
+  margin: 0 var(--cover-pad-x) clamp(24px, 4.4vh, 48px);
+  padding-inline-start: clamp(18px, 2vw, 28px);
+  border-inline-start: 1px solid rgba(237, 209, 154, 0.42);
+  max-width: min(36rem, calc(100vw - 2 * var(--cover-pad-x)));
+}
+
+.md-typeset .hero-folio .hero-kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--annals-font-roman);
+  font-size: clamp(10.5px, 0.85vw, 12.5px);
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  color: var(--gold);
+  opacity: 0.86;
+  text-shadow: 0 1px 8px rgba(8, 6, 12, 0.9);
+}
+
+.md-typeset .hero-folio #annals-title {
   margin: 0;
   font-family: var(--annals-font-cover);
   font-weight: 600;
-  line-height: 1.2;
-  font-size: clamp(26px, 9.2cqw, 48px);
-  letter-spacing: .18em;
-  padding-left: .18em;
+  font-size: clamp(36px, 4.7vw, 66px);
+  line-height: 1.12;
+  letter-spacing: 0.16em;
   color: #fdf7ec;
   text-shadow:
-    0 2px 14px rgba(10, 8, 14, 0.88),
-    0 0 28px rgba(190, 149, 85, 0.22);
+    0 3px 22px rgba(8, 6, 12, 0.88),
+    0 0 36px rgba(190, 149, 85, 0.18);
   white-space: nowrap;
-  pointer-events: none;
-  z-index: 1;
 }
-.md-typeset .astrolabe a:is(.volume,.hero-enter-link) {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  font-family: var(--annals-font-cover);
-  color: #f6e3bc;
-  text-decoration: none;
-  background: none;
-  white-space: nowrap;
-  font-size: clamp(13.5px, 3.25cqw, 16px);
-  letter-spacing: .14em;
-  padding-left: .14em;
-  text-shadow:
-    0 1px 6px rgba(8, 6, 12, 0.96),
-    0 0 16px rgba(10, 8, 14, 0.88);
-  transition: color .24s ease, text-shadow .24s ease, transform .24s cubic-bezier(.22,1,.36,1);
+
+.md-typeset .hero-folio .hero-subtitle {
+  margin: clamp(10px, 1.4vh, 16px) 0 0;
+  font-family: var(--annals-font-body);
+  font-size: clamp(13px, 1vw, 14.5px);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0.11em;
+  color: rgba(242, 234, 222, 0.82);
+  text-shadow: 0 1px 10px rgba(8, 6, 12, 0.92);
 }
-.hero-enter-link {
-  inset: 22% 24%;
-  align-content: space-between;
-  padding-block: 6.5% 9%;
+
+.hero-actions {
+  margin-top: clamp(18px, 2.4vh, 28px);
 }
-.hero-insignia img {
-  display: block;
-  width: clamp(28px, 7.6cqw, 40px);
-  height: auto;
-  opacity: .92;
-  filter: drop-shadow(0 1px 10px rgba(10, 8, 14, 0.7));
-  transition: transform .65s cubic-bezier(.22,1,.36,1), opacity .25s ease;
-}
-.hero-enter-label {
+
+.md-typeset .hero-enter-link {
   display: inline-flex;
   align-items: center;
-  gap: .65em;
-  font-size: clamp(13px, 3cqw, 15px);
-  letter-spacing: .28em;
-  padding-left: .28em;
-  color: #f4dfb7;
-}
-.hero-enter-label::before,
-.hero-enter-label::after {
-  content: "";
-  width: clamp(12px, 3.2cqw, 18px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(237, 209, 154, 0.78));
-  transition: width .3s cubic-bezier(.22,1,.36,1), opacity .25s ease;
-}
-.hero-enter-label::after {
-  background: linear-gradient(90deg, rgba(237, 209, 154, 0.78), transparent);
-}
-.hero-enter-link:is(:hover,:focus-visible) .hero-enter-label::before,
-.hero-enter-link:is(:hover,:focus-visible) .hero-enter-label::after {
-  width: clamp(18px, 4.8cqw, 26px);
-}
-.volume {
-  left: calc(50% + 45% * sin(var(--angle)));
-  top: calc(50% - 45% * cos(var(--angle)));
-  translate: -50% -50%;
+  gap: 14px;
+  padding: 6px 0;
   min-height: 44px;
-  min-width: 48px;
+  font-family: var(--annals-font-body);
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: #f4dfb7;
+  text-decoration: none;
+  text-shadow: 0 1px 10px rgba(8, 6, 12, 0.92);
+  transition: color 0.26s ease, text-shadow 0.26s ease;
 }
-.md-typeset .astrolabe a:is(.volume,.hero-enter-link):is(:hover,:focus-visible) {
+
+.hero-enter-rule {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(237, 209, 154, 0.45), var(--gold));
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), background 0.26s ease;
+}
+
+.hero-enter-mark {
+  font-size: 0.72em;
+  color: var(--gold);
+  letter-spacing: 0;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.26s ease;
+}
+
+.md-typeset .hero-enter-link:is(:hover, :focus-visible) {
   color: #fffaf0;
   text-shadow:
-    0 0 14px rgba(237, 209, 154, 0.58),
-    0 1px 8px rgba(8, 6, 12, 0.95);
+    0 0 18px rgba(237, 209, 154, 0.42),
+    0 1px 10px rgba(8, 6, 12, 0.95);
 }
-.md-typeset .astrolabe a.volume:is(:hover,:focus-visible) {
-  transform: scale(1.035);
+
+.md-typeset .hero-enter-link:is(:hover, :focus-visible) .hero-enter-rule {
+  width: 44px;
+  background: #fdf2da;
 }
-.hero-enter-link:is(:hover,:focus-visible) img {
-  transform: rotate(90deg);
-  opacity: 1;
+
+.md-typeset .hero-enter-link:is(:hover, :focus-visible) .hero-enter-mark {
+  color: #fdf2da;
+  transform: translateX(4px);
 }
-@media (max-aspect-ratio:1/1) {
+
+/* Row 3: Architectural bottom 8-volume index rail */
+.hero-volumes {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0;
+  padding: 0 var(--cover-pad-x) max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(237, 209, 154, 0.18);
+  background: linear-gradient(180deg, rgba(16, 14, 22, 0.26), rgba(13, 11, 18, 0.72));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.md-typeset .hero-volumes a.volume {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 12px 10px 10px;
+  color: rgba(242, 232, 214, 0.84);
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(8, 6, 12, 0.9);
+  transition: color 0.24s ease, background-color 0.24s ease;
+}
+
+.md-typeset .hero-volumes a.volume::before {
+  content: "";
+  position: absolute;
+  inset: -1px 10px auto;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.volume-num {
+  font-family: var(--annals-font-roman);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: rgba(212, 181, 126, 0.68);
+  transition: color 0.24s ease;
+}
+
+.volume-title {
+  font-family: var(--annals-font-body);
+  font-size: clamp(13px, 0.95vw, 14.5px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.md-typeset .hero-volumes a.volume:is(:hover, :focus-visible) {
+  color: #fffaf0;
+  background: rgba(237, 209, 154, 0.06);
+}
+
+.md-typeset .hero-volumes a.volume:is(:hover, :focus-visible)::before {
+  transform: scaleX(1);
+}
+
+.md-typeset .hero-volumes a.volume:is(:hover, :focus-visible) .volume-num {
+  color: var(--gold);
+}
+
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
   .hero-section {
-    background: var(--hero-image) center top / cover;
+    background: var(--hero-image) center top / cover no-repeat;
   }
+
   .hero-section::before {
-    background:
-      linear-gradient(180deg, rgba(14, 12, 18, 0.08) 0%, transparent 26%, rgba(14, 12, 18, 0.56) 62%, rgba(14, 12, 18, 0.86) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(13, 12, 18, 0.3) 0%,
+      rgba(13, 12, 18, 0) 20%,
+      rgba(13, 12, 18, 0.18) 46%,
+      rgba(14, 12, 19, 0.72) 68%,
+      rgba(13, 11, 18, 0.94) 100%
+    );
   }
-  .astrolabe {
-    width: min(84vw, 50vh, 480px);
-    left: 50%;
-    translate: -50% 0;
-    bottom: max(4%, env(safe-area-inset-bottom));
+
+  .hero-volumes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 6px;
   }
-}
-.volume:is(:nth-child(3),:nth-child(7)) {
-  writing-mode: vertical-rl;
-  min-height: 60px;
-}
-@media (max-width: 480px), (max-height: 570px) {
-  .md-typeset .astrolabe a.volume {
-    letter-spacing: .04em;
-    padding: 0;
-    font-size: 13px;
-  }
-  .md-typeset .astrolabe .hero-kicker {
-    font-size: 9px;
-    letter-spacing: .24em;
-    padding-left: .24em;
+
+  .md-typeset .hero-volumes a.volume {
+    align-items: center;
+    text-align: center;
+    min-height: 48px;
+    padding: 8px 4px;
   }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .dial { animation: align-stars .75s cubic-bezier(.2,.8,.25,1) backwards }
-  .volume { animation: light-stars .45s cubic-bezier(.22,1,.36,1) backwards }
+
+@media (max-width: 520px) {
+  .hero-colophon {
+    display: none;
+  }
+
+  .hero-folio {
+    margin-bottom: 18px;
+    padding-inline-start: 14px;
+  }
+
+  .md-typeset .hero-folio #annals-title {
+    font-size: clamp(32px, 9.6vw, 44px);
+    letter-spacing: 0.14em;
+  }
+
+  .md-typeset .hero-folio .hero-subtitle {
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-actions {
+    margin-top: 14px;
+  }
+
+  .hero-volumes {
+    padding-inline: 10px;
+  }
+
+  .volume-num {
+    font-size: 10px;
+  }
+
+  .volume-title {
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+  }
 }
-@keyframes align-stars { from { opacity: .4; transform: rotate(-10deg) scale(.96) } }
-@keyframes light-stars { from { opacity: .35; translate: -50% -42% } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-folio {
+    animation: folio-settle 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .hero-volumes {
+    animation: volumes-settle 0.55s 0.08s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes folio-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes volumes-settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

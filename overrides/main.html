@@ -139,6 +139,13 @@
       type="font/woff2"
       crossorigin
     >
+    <link
+      rel="preload"
+      href="{{ 'assets/fonts/noto-sans-sc-reading.woff2' | url }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
   {% endif %}
   {% if page %}
     {% set social_title = (config.site_name ~ '｜原创幻想世界观与架空文明纪年') if is_annals_cover else (config.site_name if page.is_homepage else page.meta.title | d(page.title, true)) %}
