@@ -2,10 +2,14 @@
   const FRAME_INTERVAL = 1000 / 30;
   const state = {
     animationFrame: 0,
+    boxHeight: 0,
+    boxWidth: 0,
     canvas: null,
+    colors: ["126 82 72", "169 137 91", "192 160 94"],
     context: null,
     lastFrame: 0,
     particles: [],
+    pauseUntil: 0,
     readingBounds: null,
     resizeFrame: 0
   };
@@ -13,11 +17,18 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const desktopLayout = window.matchMedia("(min-width: 76.25em)");
 
-  function parseColorToken(name, fallback) {
-    const value = getComputedStyle(document.documentElement)
-      .getPropertyValue(name)
-      .trim();
+  function parseColorToken(styles, name, fallback) {
+    const value = styles.getPropertyValue(name).trim();
     return /^\d+\s+\d+\s+\d+$/.test(value) ? value : fallback;
+  }
+
+  function refreshPaletteColors() {
+    const styles = getComputedStyle(document.documentElement);
+    state.colors = [
+      parseColorToken(styles, "--annals-dust-primary", "126 82 72"),
+      parseColorToken(styles, "--annals-dust-secondary", "169 137 91"),
+      parseColorToken(styles, "--annals-dust-glint", "192 160 94")
+    ];
   }
 
   function sideRegions(width) {
@@ -172,9 +183,12 @@
 
     const box = state.canvas.getBoundingClientRect();
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    state.boxWidth = box.width;
+    state.boxHeight = box.height;
     state.canvas.width = Math.max(1, Math.round(box.width * ratio));
     state.canvas.height = Math.max(1, Math.round(box.height * ratio));
     state.context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    refreshPaletteColors();
     updateReadingBounds();
     state.particles = createParticles(box.width, box.height);
     const mix = state.particles.reduce((counts, particle) => {
@@ -199,20 +213,21 @@
 
   function draw(timestamp = 0) {
     if (!state.context || !state.canvas) return;
+    if (state.pauseUntil && timestamp < state.pauseUntil) {
+      queueFrame();
+      return;
+    }
     if (state.lastFrame && timestamp - state.lastFrame < FRAME_INTERVAL) {
       queueFrame();
       return;
     }
 
-    const box = state.canvas.getBoundingClientRect();
-    const colors = [
-      parseColorToken("--annals-dust-primary", "126 82 72"),
-      parseColorToken("--annals-dust-secondary", "169 137 91"),
-      parseColorToken("--annals-dust-glint", "192 160 94")
-    ];
+    const width = state.boxWidth || state.canvas.clientWidth;
+    const height = state.boxHeight || state.canvas.clientHeight;
+    const colors = state.colors;
     const elapsed = state.lastFrame ? Math.min(67, timestamp - state.lastFrame) : FRAME_INTERVAL;
     state.lastFrame = timestamp;
-    state.context.clearRect(0, 0, box.width, box.height);
+    state.context.clearRect(0, 0, width, height);
 
     for (const particle of state.particles) {
       particle.phase += particle.phaseSpeed * elapsed;
@@ -223,8 +238,8 @@
       particle.x += (particle.vx + Math.sin(particle.phase) * curve * particle.depth) * elapsed;
       particle.y += particle.vy * elapsed;
 
-      if (particle.y < -24) particle.y = box.height + 24;
-      if (particle.y > box.height + 24) particle.y = -24;
+      if (particle.y < -24) particle.y = height + 24;
+      if (particle.y > height + 24) particle.y = -24;
       if (particle.x < particle.xStart) particle.x = particle.xEnd;
       if (particle.x > particle.xEnd) particle.x = particle.xStart;
 
@@ -270,29 +285,60 @@
     state.particles = [];
   }
 
-  function initializeAmbientField() {
+  let lastAmbientPath = location.pathname;
+
+  function initializeAmbientField(forceResize = false) {
     const isReadingPage = document.documentElement.dataset.annalsPage === "content";
     if (!isReadingPage || !desktopLayout.matches) {
       removeCanvas();
       return;
     }
 
-    if (!state.canvas?.isConnected) {
-      state.canvas = document.createElement("canvas");
-      state.canvas.className = "annals-dust";
-      state.canvas.setAttribute("aria-hidden", "true");
+    const navigated = location.pathname !== lastAmbientPath;
+    lastAmbientPath = location.pathname;
+
+    const wasConnected = Boolean(state.canvas?.isConnected);
+    if (!wasConnected) {
+      // Reuse the existing canvas element across Material instant swaps instead of reallocating GPU backing memory.
+      if (!state.canvas) {
+        state.canvas = document.createElement("canvas");
+        state.canvas.className = "annals-dust";
+        state.canvas.setAttribute("aria-hidden", "true");
+        state.context = state.canvas.getContext("2d", { alpha: true });
+      }
       document.querySelector(".md-container")?.prepend(state.canvas);
-      state.context = state.canvas.getContext("2d", { alpha: true });
     }
 
-    restart();
+    if (!wasConnected || forceResize || !state.particles.length) {
+      if (state.particles.length && !forceResize) {
+        if (navigated) state.pauseUntil = performance.now() + 260;
+        window.requestAnimationFrame(() => {
+          refreshPaletteColors();
+          updateReadingBounds();
+        });
+        if (!state.animationFrame) queueFrame();
+      } else {
+        restart();
+      }
+    } else if (navigated) {
+      state.pauseUntil = performance.now() + 260;
+      window.requestAnimationFrame(() => {
+        refreshPaletteColors();
+        updateReadingBounds();
+      });
+    }
   }
+
+  new MutationObserver(() => refreshPaletteColors()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-annals-scheme"]
+  });
 
   window.addEventListener("resize", () => {
     if (state.resizeFrame) return;
     state.resizeFrame = window.requestAnimationFrame(() => {
       state.resizeFrame = 0;
-      initializeAmbientField();
+      initializeAmbientField(true);
     });
   }, { passive: true });
 
@@ -302,13 +348,13 @@
   });
 
   reducedMotion.addEventListener?.("change", restart);
-  desktopLayout.addEventListener?.("change", initializeAmbientField);
+  desktopLayout.addEventListener?.("change", () => initializeAmbientField(true));
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeAmbientField, { once: true });
+    document.addEventListener("DOMContentLoaded", () => initializeAmbientField(true), { once: true });
   } else {
-    initializeAmbientField();
+    initializeAmbientField(true);
   }
 
-  if (typeof document$ !== "undefined") document$.subscribe(initializeAmbientField);
+  if (typeof document$ !== "undefined") document$.subscribe(() => initializeAmbientField(false));
 })();

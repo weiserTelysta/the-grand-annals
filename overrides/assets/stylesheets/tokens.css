@@ -224,7 +224,7 @@ html[data-annals-scheme="slate"] {
   --annals-outline: var(--annals-neutral-6);
   --annals-outline-soft: rgba(232, 222, 208, 0.1);
   --annals-moonlight: var(--annals-secondary);
-  --annals-shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.34);
+  --annals-shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.28);
   --annals-ornament: #b59a6c;
   --annals-ornament-opacity: 0.012;
   --annals-dust-primary: 178 152 108;

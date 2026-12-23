@@ -121,11 +121,18 @@
     });
   }
 
+  let lastSyncedScheme = "";
+  let lastSyncedPage = "";
+
   function synchronizeColorScheme() {
     const scheme = document.body?.dataset.mdColorScheme === "slate"
       ? "slate"
       : "default";
-    const isCover = document.documentElement.dataset.annalsPage === "home";
+    const pageType = document.documentElement.dataset.annalsPage || "content";
+    if (scheme === lastSyncedScheme && pageType === lastSyncedPage) return;
+    lastSyncedScheme = scheme;
+    lastSyncedPage = pageType;
+    const isCover = pageType === "home";
     const themeColor = document.querySelector("meta[data-annals-theme-color]");
 
     document.documentElement.dataset.annalsScheme = scheme;
@@ -345,18 +352,44 @@
       if (typeof saved[key] === "string") prefs[key] = saved[key];
     }
   } catch {}
+  function getEditionTargets() {
+    const marker = document.querySelector("[data-annals-editions]");
+    const currentLang = root.lang.slice(0, 2);
+    return {
+      current: currentLang === "en" || currentLang === "ja" ? currentLang : "zh",
+      zh: marker?.dataset.zh || "/开始阅读/",
+      en: marker?.dataset.en || "/en/",
+      ja: marker?.dataset.ja || "/ja/"
+    };
+  }
+
+  function syncReaderLanguages(panel) {
+    if (!panel) return;
+    const targets = getEditionTargets();
+    panel.querySelectorAll("a[data-lang-choice]").forEach((link) => {
+      const code = link.dataset.langChoice;
+      if (targets[code]) link.setAttribute("href", targets[code]);
+      if (code === targets.current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
   function initializeReader() {
     const header = document.querySelector(".md-header__inner");
     if (!header || root.dataset.annalsPage === "home") return;
     const labels = ({
-      zh:["阅读设置","字号","小","中","大","专注阅读","关","开"],
-      ja:["読書設定","文字サイズ","小","中","大","集中モード","オフ","オン"],
-      en:["Reading settings","Size","S","M","L","Focus","Off","On"]
+      zh:["阅读设置","字号","小","中","大","专注阅读","关","开","语言"],
+      ja:["読書設定","文字サイズ","小","中","大","集中モード","オフ","オン","言語"],
+      en:["Reading settings","Size","S","M","L","Focus","Off","On","Language"]
     })[root.lang.slice(0,2)] || [];
     const existing = header.querySelector(".reader-toggle");
     if (existing) {
       existing.setAttribute("aria-expanded","false");
-      document.getElementById("reading-controls").hidden = true;
+      const panel = document.getElementById("reading-controls");
+      if (panel) {
+        panel.hidden = true;
+        syncReaderLanguages(panel);
+      }
       return;
     }
     document.getElementById("reading-controls")?.remove();
@@ -404,12 +437,82 @@
       });
       panel.append(row);
     }
+
+    const langRow = document.createElement("div");
+    langRow.className = "reading-controls__languages";
+    langRow.setAttribute("role", "group");
+    langRow.setAttribute("aria-label", labels[8] || "Language");
+    const langLabel = document.createElement("span");
+    langLabel.textContent = labels[8] || "Language";
+    langRow.append(langLabel);
+    const langChoices = [
+      ["zh", "中文", "zh-CN"],
+      ["en", "EN", "en"],
+      ["ja", "日本語", "ja"]
+    ];
+    for (const [code, text, langAttr] of langChoices) {
+      const link = document.createElement("a");
+      link.className = "reading-controls__lang";
+      link.dataset.langChoice = code;
+      link.lang = langAttr;
+      link.hreflang = langAttr;
+      link.textContent = text;
+      langRow.append(link);
+    }
+    panel.append(langRow);
+    syncReaderLanguages(panel);
+
     toggle.onclick = () => {
       panel.hidden = !panel.hidden;
       toggle.setAttribute("aria-expanded",String(!panel.hidden));
     };
     header.append(toggle,panel);
     refresh();
+  }
+
+  const TRANSLATION_NOTICE_KEY = "annals:ai-translation-notice-dismissed";
+
+  function initializeTranslationNotice() {
+    const notice = document.querySelector("[data-translation-notice]");
+    if (!notice) return;
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem(TRANSLATION_NOTICE_KEY) === "1";
+    } catch {}
+    if (dismissed) {
+      root.dataset.annalsNoticeDismissed = "true";
+      notice.hidden = true;
+      return;
+    }
+    const closeBtn = notice.querySelector("[data-translation-notice-close]");
+    if (!closeBtn || closeBtn.dataset.bound === "true") return;
+    closeBtn.dataset.bound = "true";
+    closeBtn.addEventListener("click", () => {
+      try {
+        sessionStorage.setItem(TRANSLATION_NOTICE_KEY, "1");
+      } catch {}
+      const finalize = () => {
+        root.dataset.annalsNoticeDismissed = "true";
+        notice.hidden = true;
+      };
+      if (reducedMotion.matches || typeof notice.animate !== "function") {
+        finalize();
+        return;
+      }
+      const height = notice.getBoundingClientRect().height;
+      notice.style.overflow = "hidden";
+      const anim = notice.animate(
+        [
+          { opacity: 1, height: `${height}px`, marginBottom: getComputedStyle(notice).marginBottom },
+          { opacity: 0, height: "0px", marginBottom: "0px", paddingTop: "0px", paddingBottom: "0px" }
+        ],
+        { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      );
+      anim.onfinish = () => {
+        finalize();
+        anim.cancel();
+      };
+    });
   }
   document.addEventListener("click",event=>{
     if (!event.target.closest(".reading-controls,.reader-toggle")) {
@@ -443,43 +546,13 @@
     const container = document.querySelector(".md-content__inner");
     if (!container || typeof container.animate !== "function") return;
 
-    const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
-    const leadNodes = [
-      document.querySelector(".md-path"),
-      container.querySelector("h1")
-    ].filter(Boolean);
-    for (const node of leadNodes) {
-      node.animate(
-        [
-          { opacity: 0, transform: "translateY(8px)" },
-          { opacity: 1, transform: "translateY(0)" }
-        ],
-        { duration: 300, easing: ease, fill: "backwards" }
-      );
-    }
-
-    const bodyNodes = [...container.children]
-      .filter((el) => el.tagName !== "H1" && !el.matches(".md-path"))
-      .slice(0, 8);
-    bodyNodes.forEach((node, index) => {
-      node.animate(
-        [
-          { opacity: 0, transform: "translateY(10px)" },
-          { opacity: 1, transform: "translateY(0)" }
-        ],
-        {
-          duration: 340,
-          delay: 32 + Math.min(index, 4) * 18,
-          easing: ease,
-          fill: "backwards"
-        }
-      );
-    });
-
-    const toc = document.querySelector(".md-sidebar--secondary .md-nav--secondary");
-    toc?.animate(
-      [{ opacity: 0.2 }, { opacity: 1 }],
-      { duration: 260, easing: "ease-out", fill: "backwards" }
+    // Single lightweight compositor layer prevents GPU texture spikes on long illustrated entries.
+    container.animate(
+      [
+        { opacity: 0.08, transform: "translate3d(0, 7px, 0)" },
+        { opacity: 1, transform: "translate3d(0, 0, 0)" }
+      ],
+      { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
     );
   }
 
@@ -520,6 +593,7 @@
   function initializePage() {
     clearPageExit();
     initializeReader();
+    initializeTranslationNotice();
     observeColorScheme();
     enhanceAccessibility();
     initializePaletteContinuity();
