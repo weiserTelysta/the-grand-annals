@@ -44,6 +44,7 @@ html[data-annals-page="content"] :is(.md-main, .md-footer) {
   --annals-ornament-viewport-cap: 54vmin;
 
   align-items: center;
+  contain: strict;
   display: flex;
   height: min(var(--annals-ornament-size), var(--annals-ornament-viewport-cap));
   justify-content: center;
@@ -51,7 +52,7 @@ html[data-annals-page="content"] :is(.md-main, .md-footer) {
   pointer-events: none;
   position: fixed;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
   width: min(var(--annals-ornament-size), var(--annals-ornament-viewport-cap));
   z-index: 0;
 }

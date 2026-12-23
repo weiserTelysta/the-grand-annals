@@ -15,6 +15,57 @@
 {% endblock %}
 
 {% block content %}
+  {% set theme_language = config.theme.language | d('zh', true) %}
+  {% set edition_zh = editions['zh-CN'].replace('https://annals.telysta.com', '') if editions and editions.get('zh-CN') else '/开始阅读/' %}
+  {% set edition_en = editions['en'].replace('https://annals.telysta.com', '') if editions and editions.get('en') else '/en/' %}
+  {% set edition_ja = editions['ja'].replace('https://annals.telysta.com', '') if editions and editions.get('ja') else '/ja/' %}
+  <span
+    hidden
+    data-annals-editions
+    data-zh="{{ edition_zh }}"
+    data-en="{{ edition_en }}"
+    data-ja="{{ edition_ja }}"
+  ></span>
+  {% if theme_language in ('en', 'ja') and page and (not page.file or page.file.src_uri != "404.md") %}
+    <aside
+      class="annals-translation-notice"
+      data-translation-notice
+      role="note"
+      aria-label="{{ 'AI translation notice' if theme_language == 'en' else 'AI翻訳に関するお知らせ' }}"
+    >
+      <span class="annals-translation-notice__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+          <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>
+        </svg>
+      </span>
+      <div class="annals-translation-notice__body">
+        <p class="annals-translation-notice__eyebrow">
+          {{ 'TRANSLATION NOTE · AI-ASSISTED' if theme_language == 'en' else '翻訳について · AI 翻訳' }}
+        </p>
+        <p class="annals-translation-notice__text">
+          {% if theme_language == 'en' %}
+            This English edition is translated from the original Chinese text with AI assistance; phrasing and terminology may continue to be refined.
+            <a class="annals-translation-notice__link" href="{{ edition_zh }}">Read the Chinese original</a>
+          {% else %}
+            この日本語版は中国語原文をもとに AI を用いて翻訳されています。表現や用語は今後推敲される場合があります。
+            <a class="annals-translation-notice__link" href="{{ edition_zh }}">中国語原文を読む</a>
+          {% endif %}
+        </p>
+      </div>
+      <button
+        type="button"
+        class="annals-translation-notice__close"
+        data-translation-notice-close
+        aria-label="{{ 'Dismiss notice' if theme_language == 'en' else 'このお知らせを閉じる' }}"
+        title="{{ 'Dismiss for this session' if theme_language == 'en' else '今回のセッション中は非表示にする' }}"
+      >
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8"/>
+        </svg>
+      </button>
+    </aside>
+  {% endif %}
   {% if annals_lead_page %}<div class="annals-lead-page">{% endif %}
     {{ super() }}
   {% if annals_lead_page %}</div>{% endif %}
@@ -74,6 +125,11 @@
       root.dataset.annalsScheme = scheme === "slate" ? "slate" : "default";
       root.dataset.annalsPage = "{{ 'home' if is_annals_cover else 'content' }}";
       root.dataset.annalsLeadPage = "{{ 'true' if annals_lead_page else 'false' }}";
+      try {
+        if (sessionStorage.getItem("annals:ai-translation-notice-dismissed") === "1") {
+          root.dataset.annalsNoticeDismissed = "true";
+        }
+      } catch (_) {}
       root.style.colorScheme = scheme === "slate" ? "dark" : "light";
       const pageIsCover = {% if is_annals_cover %}true{% else %}false{% endif %};
       const themeTokens = getComputedStyle(root);
