@@ -50,16 +50,18 @@
 
     hero.dataset.initialized = "true";
     const needle = hero.querySelector(".needle");
-    let bearing = 0;
-    hero.querySelectorAll(".volume").forEach((link) => {
-      const point = () => {
-        const angle = parseFloat(link.style.getPropertyValue("--angle"));
-        bearing += ((angle - bearing) % 360 + 540) % 360 - 180;
-        needle.style.transform = `rotate(${bearing}deg)`;
-      };
-      link.addEventListener("pointerenter", point);
-      link.addEventListener("focus", point);
-    });
+    if (needle) {
+      let bearing = 0;
+      hero.querySelectorAll(".volume").forEach((link) => {
+        const point = () => {
+          const angle = parseFloat(link.style.getPropertyValue("--angle"));
+          bearing += ((angle - bearing) % 360 + 540) % 360 - 180;
+          needle.style.transform = `rotate(${bearing}deg)`;
+        };
+        link.addEventListener("pointerenter", point);
+        link.addEventListener("focus", point);
+      });
+    }
     const body = document.body;
     const period = document.documentElement.dataset.annalsPeriod
       || getCurrentPeriod(new Date().getHours());
@@ -422,7 +424,101 @@
     }
   });
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let lastAnimatedPath = location.pathname;
+  let activeExitAnimation = null;
+  let exitRecoveryTimer = 0;
+
+  function clearPageExit() {
+    window.clearTimeout(exitRecoveryTimer);
+    exitRecoveryTimer = 0;
+    if (activeExitAnimation) {
+      activeExitAnimation.cancel();
+      activeExitAnimation = null;
+    }
+  }
+
+  function animateReadingArrival() {
+    if (reducedMotion.matches || root.dataset.annalsPage !== "content") return;
+    const container = document.querySelector(".md-content__inner");
+    if (!container || typeof container.animate !== "function") return;
+
+    const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const leadNodes = [
+      document.querySelector(".md-path"),
+      container.querySelector("h1")
+    ].filter(Boolean);
+    for (const node of leadNodes) {
+      node.animate(
+        [
+          { opacity: 0, transform: "translateY(8px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ],
+        { duration: 300, easing: ease, fill: "backwards" }
+      );
+    }
+
+    const bodyNodes = [...container.children]
+      .filter((el) => el.tagName !== "H1" && !el.matches(".md-path"))
+      .slice(0, 8);
+    bodyNodes.forEach((node, index) => {
+      node.animate(
+        [
+          { opacity: 0, transform: "translateY(10px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ],
+        {
+          duration: 340,
+          delay: 32 + Math.min(index, 4) * 18,
+          easing: ease,
+          fill: "backwards"
+        }
+      );
+    });
+
+    const toc = document.querySelector(".md-sidebar--secondary .md-nav--secondary");
+    toc?.animate(
+      [{ opacity: 0.2 }, { opacity: 1 }],
+      { duration: 260, easing: "ease-out", fill: "backwards" }
+    );
+  }
+
+  document.addEventListener("click", (event) => {
+    if (
+      reducedMotion.matches ||
+      root.dataset.annalsPage !== "content" ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    const to = new URL(link.href, location.href);
+    const edition = (path) => path.match(/^\/(en|ja)(?:\/|$)/)?.[1] || "zh";
+    if (
+      to.origin !== location.origin ||
+      to.pathname === location.pathname ||
+      to.pathname === "/" ||
+      edition(to.pathname) !== edition(location.pathname)
+    ) return;
+    const content = document.querySelector(".md-content__inner");
+    if (!content || typeof content.animate !== "function") return;
+    clearPageExit();
+    activeExitAnimation = content.animate(
+      [
+        { opacity: 1, transform: "translateY(0)" },
+        { opacity: 0.42, transform: "translateY(-4px)" }
+      ],
+      { duration: 150, easing: "cubic-bezier(0.32, 0, 0.67, 0)", fill: "forwards" }
+    );
+    exitRecoveryTimer = window.setTimeout(clearPageExit, 900);
+  }, true);
+
   function initializePage() {
+    clearPageExit();
     initializeReader();
     observeColorScheme();
     enhanceAccessibility();
@@ -430,6 +526,10 @@
     initializeHero();
     initializeTocCursor();
     initializeDisclosures();
+    if (location.pathname !== lastAnimatedPath) {
+      lastAnimatedPath = location.pathname;
+      animateReadingArrival();
+    }
   }
 
   if (document.readyState === "loading") {

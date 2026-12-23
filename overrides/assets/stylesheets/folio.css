@@ -114,10 +114,6 @@ html[data-annals-page="content"] body[data-md-color-scheme] {
 .md-content .related-entry__title {font-size:1.06em;letter-spacing:.05em}
 .md-content .md-path__link {letter-spacing:.04em}
 .md-header .md-header__title {font-family:var(--annals-font-display);letter-spacing:.09em}
-@media(prefers-reduced-motion:no-preference) {
-  .md-content__inner:not(:has(.hero-section)){animation:annals-enter .18s cubic-bezier(.22,1,.36,1)}
-  @keyframes annals-enter {from{opacity:.55;transform:translateY(.25rem)}}
-}
 
 .md-content .md-typeset hr {
   border:0;

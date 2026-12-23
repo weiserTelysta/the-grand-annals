@@ -8,16 +8,16 @@ site_dir: site/en
 strict: true
 
 extra_css:
-  - assets/stylesheets/tokens.css?v=aurea-2
-  - assets/stylesheets/base.css?v=silver-3
+  - assets/stylesheets/tokens.css?v=aurea-3
+  - assets/stylesheets/base.css?v=aurea-3
   - assets/stylesheets/components.css?v=silver-3
-  - assets/stylesheets/home.css?v=aurea-2
+  - assets/stylesheets/home.css?v=aurea-3
   - assets/stylesheets/responsive.css?v=silver-3
 
-  - assets/stylesheets/folio.css?v=aurea-2
+  - assets/stylesheets/folio.css?v=aurea-3
 
 extra_javascript:
-  - assets/javascripts/annals.js?v=touch-3
+  - assets/javascripts/annals.js?v=touch-4
 
 nav:
   - Home: index.md
