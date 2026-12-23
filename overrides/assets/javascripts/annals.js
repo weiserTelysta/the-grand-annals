@@ -633,20 +633,42 @@ window.addEventListener("click", (event) => {
 }, true);
 
 // Warm the browser HTTP cache used by Material's XHR, including in WebKit.
-// Keep the cover, other editions, downloads and search outside this path.
+// Proactively warm top-level tabs and current-section sidebar links while idle so
+// even the very first click avoids a cross-region network roundtrip.
 (() => {
+  const CACHE_TTL_MS = 540_000;
+  const MAX_IDLE_CONCURRENT = 2;
   const edition = path => path.match(/^\/(en|ja)(?:\/|$)/)?.[1] || "zh";
-  const warmed = new Set();
-  function warm(event) {
-    const link = event.target.closest?.(".md-tabs a, .md-nav a, .md-content a");
-    if (!link || !link.href || link.target || link.hasAttribute("download") ||
-        navigator.connection?.saveData || document.visibilityState !== "visible") return;
-    const url = new URL(link.href);
+  const warmed = new Map();
+  const queue = [];
+  const queued = new Set();
+  let inFlight = 0;
+  let idleHandle = 0;
+
+  function networkLimited() {
+    const conn = navigator.connection;
+    return Boolean(conn?.saveData || conn?.effectiveType?.includes("2g"));
+  }
+
+  function resolveWarmPath(link) {
+    if (!link || !link.href || link.target || link.hasAttribute("download")) return null;
+    const url = new URL(link.href, location.href);
     const path = url.pathname;
     if (url.origin !== location.origin || url.search || !path.endsWith("/") ||
-        path === "/" || path === location.pathname || warmed.has(path) ||
-        edition(path) !== edition(location.pathname)) return;
-    warmed.add(path);
+        path === "/" || path === location.pathname ||
+        edition(path) !== edition(location.pathname)) return null;
+    const expires = warmed.get(path);
+    if (expires && expires > Date.now()) return null;
+    return path;
+  }
+
+  function fetchToHttpCache(path, onDone) {
+    const expires = warmed.get(path);
+    if (expires && expires > Date.now()) {
+      onDone?.();
+      return;
+    }
+    warmed.set(path, Date.now() + CACHE_TTL_MS);
     // Match Material's blob XHR. WebKit can fetch the HTML twice if
     // a Fetch API request precedes the router's XMLHttpRequest.
     const request = new XMLHttpRequest();
@@ -654,10 +676,81 @@ window.addEventListener("click", (event) => {
     request.responseType = "blob";
     request.addEventListener("loadend", () => {
       if (request.status !== 200) warmed.delete(path);
+      onDone?.();
     });
     request.send();
   }
-  for (const type of ["pointerover", "focusin", "pointerdown"]) {
-    document.addEventListener(type, warm, {passive:true});
+
+  function pumpQueue() {
+    if (document.visibilityState !== "visible" || networkLimited()) return;
+    while (inFlight < MAX_IDLE_CONCURRENT && queue.length) {
+      const path = queue.shift();
+      queued.delete(path);
+      const expires = warmed.get(path);
+      if (expires && expires > Date.now()) continue;
+      inFlight++;
+      fetchToHttpCache(path, () => {
+        inFlight--;
+        if (queue.length) window.setTimeout(pumpQueue, 60);
+      });
+    }
+  }
+
+  function enqueueLinks(selector) {
+    for (const link of document.querySelectorAll(selector)) {
+      const path = resolveWarmPath(link);
+      if (!path || queued.has(path)) continue;
+      queued.add(path);
+      queue.push(path);
+    }
+  }
+
+  function scheduleIdleWarm() {
+    if (networkLimited() || document.visibilityState !== "visible") return;
+    if (idleHandle) {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idleHandle);
+      else window.clearTimeout(idleHandle);
+      idleHandle = 0;
+    }
+    const start = () => {
+      idleHandle = 0;
+      if (document.visibilityState !== "visible" || networkLimited()) return;
+      if (document.documentElement.dataset.annalsPage === "home") {
+        enqueueLinks(".hero-enter-link, .hero-volumes a.volume");
+      } else {
+        enqueueLinks(".md-tabs a");
+        enqueueLinks(".md-sidebar--primary .md-nav__link[href]");
+      }
+      pumpQueue();
+    };
+    const delay = document.documentElement.dataset.annalsPage === "home" ? 900 : 280;
+    if (window.requestIdleCallback) {
+      idleHandle = window.requestIdleCallback(start, { timeout: delay + 600 });
+    } else {
+      idleHandle = window.setTimeout(start, delay);
+    }
+  }
+
+  function warmOnIntent(event) {
+    if (networkLimited() || document.visibilityState !== "visible") return;
+    const link = event.target.closest?.(".md-tabs a, .md-nav a, .md-content a");
+    const path = resolveWarmPath(link);
+    if (path) fetchToHttpCache(path);
+  }
+
+  for (const type of ["pointerover", "focusin"]) {
+    document.addEventListener(type, warmOnIntent, { passive: true });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") pumpQueue();
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scheduleIdleWarm, { once: true });
+  } else {
+    scheduleIdleWarm();
+  }
+  if (typeof document$ !== "undefined") {
+    document$.subscribe(scheduleIdleWarm);
   }
 })();

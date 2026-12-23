@@ -17,7 +17,7 @@ extra_css:
   - assets/stylesheets/folio.css?v=aurea-5
 
 extra_javascript:
-  - assets/javascripts/annals.js?v=touch-6
+  - assets/javascripts/annals.js?v=touch-7
 
 nav:
   - 扉: index.md
