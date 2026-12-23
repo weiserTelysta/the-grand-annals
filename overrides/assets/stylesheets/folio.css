@@ -2,16 +2,27 @@
 html { --honey:#edc37c; --vellum:#fff3d9; }
 .md-header .md-logo img {width:1.5rem;height:1.5rem}
 html[data-annals-page="content"] body[data-md-color-scheme] {
-  --annals-font-display:var(--annals-font-body);
-  --annals-reading-leading:1.86;
-  --annals-reading-size:clamp(.8rem,.75rem + .12vw,.86rem);
+  --annals-reading-leading:1.9;
+  --annals-reading-size:clamp(.82rem,.77rem + .12vw,.88rem);
   --annals-tab-indicator:var(--annals-primary);
   --annals-focus:var(--annals-primary);
   --md-footer-bg-color:var(--annals-canvas);
   --md-footer-fg-color:var(--annals-text-muted);
 }
-.md-tabs .md-tabs__link {font-family:var(--annals-font-display);letter-spacing:.07em}
-/* Load one local edition subset for prose only. Native fonts cover future additions. */
+.md-tabs .md-tabs__link {font-family:var(--annals-font-body);letter-spacing:.05em}
+/* Self-hosted display serif for the chronicle title and Roman epigraph, plus edition reading subsets. */
+@font-face {
+  font-family:"Annals Cover Serif";
+  src:url("../fonts/noto-serif-sc-cover-600.woff2") format("woff2");
+  font-weight:400 700;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Annals Roman";
+  src:url("../fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight:400 600;
+  font-display:swap;
+}
 @font-face {
   font-family:"Annals SC";
   src:url("../fonts/noto-sans-sc-reading.woff2") format("woff2");
@@ -28,20 +39,22 @@ html[data-annals-page="content"] body[data-md-color-scheme] {
   font-family:"Annals JP","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;
 }
 .md-content .md-typeset h1 {
-  font-size:1.86em;
+  font-family:var(--annals-font-display);
+  font-size:1.92em;
   font-weight:600;
-  letter-spacing:.075em;
-  margin-block:.75rem 1.05rem;
+  letter-spacing:.06em;
+  margin-block:.75rem 1.15rem;
 }
 .md-content .md-typeset h2 {
+  font-family:var(--annals-font-display);
   font-weight:600;
-  font-size:1.36em;
-  letter-spacing:.045em;
-  margin-block:1.65em .55em;
+  font-size:1.38em;
+  letter-spacing:.04em;
+  margin-block:1.85em .6em;
 }
-.md-content .md-typeset h4 {font-size:1.08em}
-.md-content .md-typeset h3 {font-size:1.2em;margin-block:1.28em .4em}
-.md-content .md-typeset p {letter-spacing:.008em;text-wrap:pretty;margin-bottom:.88em}
+.md-content .md-typeset h4 {font-family:var(--annals-font-body);font-size:1.08em}
+.md-content .md-typeset h3 {font-family:var(--annals-font-body);font-size:1.2em;margin-block:1.35em .45em}
+.md-content .md-typeset p {letter-spacing:.014em;text-wrap:pretty;margin-bottom:1.02em}
 .md-content .md-typeset blockquote {
   font-family:inherit;
   padding:.15em 1.25em;
@@ -102,8 +115,8 @@ html[data-annals-page="content"] body[data-md-color-scheme] {
 .md-content .md-path__link {letter-spacing:.04em}
 .md-header .md-header__title {font-family:var(--annals-font-display);letter-spacing:.09em}
 @media(prefers-reduced-motion:no-preference) {
-  .md-content__inner:not(:has(.hero-section)){animation:annals-enter .24s ease-out}
-  @keyframes annals-enter {from{opacity:.35;transform:translateY(.56rem)}}
+  .md-content__inner:not(:has(.hero-section)){animation:annals-enter .18s cubic-bezier(.22,1,.36,1)}
+  @keyframes annals-enter {from{opacity:.55;transform:translateY(.25rem)}}
 }
 
 .md-content .md-typeset hr {

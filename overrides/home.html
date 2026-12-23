@@ -4,30 +4,43 @@
   <div class="astrolabe">
     <svg class="dial" viewBox="-200 -200 400 400" fill="none" stroke="currentColor" aria-hidden="true">
       <defs>
-        <g id="sector" stroke-width=".55">
-          <path d="M-49.25-135.32 A144 144 0 0 1 49.25-135.32" opacity=".82"/>
-          <path d="M-39.1-136.5 A142 142 0 0 1 39.1-136.5" stroke-dasharray=".5 3.5" opacity=".67"/>
-          <path d="M-2-144L0-149 2-144 0-139Z" fill="var(--gold)"/>
-          <circle cy="-133" r="1.3" fill="currentColor"/>
+        <g id="sector" stroke-width=".5">
+          <path d="M-49.25-135.32 A144 144 0 0 1 49.25-135.32" opacity=".78"/>
+          <path d="M-40.5-135.9 A141.8 141.8 0 0 1 40.5-135.9" stroke-dasharray=".45 4.2" opacity=".55"/>
+          <path d="M-1.7-144L0-148.4 1.7-144 0-139.6Z" fill="var(--gold)" stroke="none" opacity=".88"/>
+          <circle cy="-133.5" r="1.05" fill="currentColor" stroke="none" opacity=".72"/>
+        </g>
+        <g id="degree-group">
+          <line y1="-151.5" y2="-154.5" stroke-width=".45" opacity=".42"/>
+          <line y1="-152.2" y2="-154.5" transform="rotate(7.5)" stroke-width=".35" opacity=".26"/>
+          <line y1="-152.2" y2="-154.5" transform="rotate(15)" stroke-width=".4" opacity=".34"/>
+          <line y1="-152.2" y2="-154.5" transform="rotate(22.5)" stroke-width=".35" opacity=".26"/>
+          <line y1="-152.2" y2="-154.5" transform="rotate(30)" stroke-width=".4" opacity=".34"/>
+          <line y1="-152.2" y2="-154.5" transform="rotate(37.5)" stroke-width=".35" opacity=".26"/>
         </g>
       </defs>
+      <circle r="156" stroke-width=".45" opacity=".26"/>
+      <circle r="108" stroke-width=".55" opacity=".38"/>
+      <circle r="104.5" stroke-width=".35" stroke-dasharray="1 5" opacity=".3"/>
       {% for n in range(8) %}
+        <use href="#degree-group" transform="rotate({{ n*45 }})"/>
         <use href="#sector" transform="rotate({{ n*45 + 22.5 }})"/>
-        <g transform="rotate({{ n*45 }})" stroke-width=".75">
-          <path d="M0-155L4-145 0-135 -4-145Z"/>
-          <path d="M0-150L1.8-145 0-140 -1.8-145Z" fill="currentColor"/>
+        <g transform="rotate({{ n*45 }})" stroke-width=".65">
+          <path d="M0-154L3.6-144.5 0-135 -3.6-144.5Z" opacity=".9"/>
+          <path d="M0-149.2L1.5-144.5 0-139.8 -1.5-144.5Z" fill="currentColor" stroke="none"/>
         </g>
       {% endfor %}
       <g class="needle">
-        <path d="M-27-133 Q0-125 27-133 M0-110V-133" stroke-width=".7"/>
-        <path d="M0-126L2.5-119 0-112 -2.5-119Z" fill="currentColor"/>
+        <path d="M-24-132 Q0-124 24-132 M0-108V-132" stroke-width=".65"/>
+        <path d="M0-125L2.4-118 0-111 -2.4-118Z" fill="var(--gold)" stroke="none"/>
       </g>
     </svg>
+    <p class="hero-kicker" lang="en" aria-hidden="true">THE GRAND ANNALS</p>
     <h1 id="annals-title">龙冠枯荣</h1>
     <div class="hero-actions">
       <a href="{{ '开始阅读/' | url }}" class="hero-enter-link">
-        <span class="hero-insignia" aria-hidden="true"><img src="{{ 'assets/brand/annals-symbol-reverse.svg' | url }}" width="68" height="68" alt="Weiser · 菱结"></span>
-        <span>开始阅读</span>
+        <span class="hero-insignia" aria-hidden="true"><img src="{{ 'assets/brand/annals-symbol-gold.svg' | url }}" width="44" height="44" alt="Weiser · 菱结"></span>
+        <span class="hero-enter-label">开始阅读</span>
       </a>
     </div>
     <nav aria-label="分卷阅读">

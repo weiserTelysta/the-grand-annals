@@ -46,93 +46,209 @@ html[data-annals-page="home"] .md-content__inner::before {
 
 .hero-section {
   --gold: var(--annals-pale-gold);
-  --hero-image: linear-gradient(#101320,#17111a);
+  --antique: var(--annals-antique-gold);
+  --hero-image: linear-gradient(#121118,#19151c);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   height: 100vh;
   height: 100dvh;
-  background: linear-gradient(30deg,#18172355,transparent 46%), var(--hero-image) center 22% / cover;
-  font-family: var(--annals-font-body);
+  background: var(--hero-image) center 22% / cover;
+  font-family: var(--annals-font-cover);
+}
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 58% 68% at 22% 72%, rgba(16, 14, 21, 0.74) 0%, rgba(18, 15, 22, 0.36) 46%, transparent 78%),
+    linear-gradient(180deg, rgba(14, 12, 18, 0.16) 0%, transparent 22%, transparent 74%, rgba(14, 12, 18, 0.42) 100%);
 }
 .astrolabe {
-  width: min(36vw, 58vh, 520px);
+  width: min(37vw, 60vh, 536px);
   aspect-ratio: 1;
   position: absolute;
-  bottom: 6%;
-  left: 4%;
+  bottom: 5.5%;
+  left: 4.5%;
+  z-index: 1;
   container-type: inline-size;
   color: var(--gold);
   text-align: center;
-  text-shadow: 0 1px 6px #08050b,0 0 18px #08050b;
 }
 .astrolabe::before {
   content: "";
   position: absolute;
-  inset: -27%;
-  background: radial-gradient(closest-side,#19172799 0%,#1a192997 49%,#17152475 64%,transparent);
+  inset: -14%;
+  background: radial-gradient(
+    circle,
+    rgba(19, 16, 24, 0.68) 0%,
+    rgba(19, 16, 24, 0.52) 34%,
+    rgba(18, 15, 23, 0.24) 58%,
+    rgba(18, 15, 23, 0) 78%
+  );
   pointer-events: none;
 }
-.dial { position:absolute; inset:0; width:100%; opacity:.78; pointer-events:none }
-.needle { opacity:0; transition:transform .46s cubic-bezier(.2,.8,.3,1), opacity .2s }
-.astrolabe:has(.volume:is(:hover,:focus-visible)) .needle { opacity:1 }
+.dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: .9;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 6px rgba(10, 8, 14, 0.72));
+}
+.needle {
+  opacity: 0;
+  transition: transform .48s cubic-bezier(.2,.8,.3,1), opacity .24s ease;
+  filter: drop-shadow(0 0 6px rgba(237, 209, 154, 0.45));
+}
+.astrolabe:has(.volume:is(:hover,:focus-visible)) .needle { opacity: 1 }
+.md-typeset .astrolabe .hero-kicker {
+  position: absolute;
+  top: 40.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-family: var(--annals-font-roman);
+  font-weight: 400;
+  font-size: clamp(9.5px, 2.35cqw, 12px);
+  letter-spacing: .34em;
+  padding-left: .34em;
+  color: rgba(237, 209, 154, 0.78);
+  text-shadow: 0 1px 6px rgba(10, 8, 14, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
 .md-typeset .astrolabe #annals-title {
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  margin:0;
-  font-family:var(--annals-font-cover);
-  font-weight:400;
-  line-height:1.25;
-  font-size:8.4cqw;
-  letter-spacing:.12em;
-  padding-left:.12em;
-  color:var(--annals-ivory);
-  white-space:nowrap;
-  pointer-events:none;
-  z-index:1;
+  position: absolute;
+  top: 50.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-family: var(--annals-font-cover);
+  font-weight: 600;
+  line-height: 1.2;
+  font-size: clamp(26px, 9.2cqw, 48px);
+  letter-spacing: .18em;
+  padding-left: .18em;
+  color: #fdf7ec;
+  text-shadow:
+    0 2px 14px rgba(10, 8, 14, 0.88),
+    0 0 28px rgba(190, 149, 85, 0.22);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
 }
 .md-typeset .astrolabe a:is(.volume,.hero-enter-link) {
-  position:absolute;
-  display:grid;
-  place-items:center;
-  color:#ffe6b9;
-  text-decoration:none;
-  background:none;
-  white-space:nowrap;
-  font-size:clamp(14px,3.4cqw,16px);
-  letter-spacing:.1em;
-  padding-left:.1em;
-  transition:color .25s, text-shadow .25s, scale .25s;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-family: var(--annals-font-cover);
+  color: #f6e3bc;
+  text-decoration: none;
+  background: none;
+  white-space: nowrap;
+  font-size: clamp(13.5px, 3.25cqw, 16px);
+  letter-spacing: .14em;
+  padding-left: .14em;
+  text-shadow:
+    0 1px 6px rgba(8, 6, 12, 0.96),
+    0 0 16px rgba(10, 8, 14, 0.88);
+  transition: color .24s ease, text-shadow .24s ease, transform .24s cubic-bezier(.22,1,.36,1);
 }
-.hero-enter-link { inset:19% 24%; align-content:space-between; padding-block:10% }
-.hero-insignia img { display:block; width:9cqw; transition:transform .7s }
-.hero-enter-link span:last-child { letter-spacing:.28em; padding-left:.28em }
+.hero-enter-link {
+  inset: 22% 24%;
+  align-content: space-between;
+  padding-block: 6.5% 9%;
+}
+.hero-insignia img {
+  display: block;
+  width: clamp(28px, 7.6cqw, 40px);
+  height: auto;
+  opacity: .92;
+  filter: drop-shadow(0 1px 10px rgba(10, 8, 14, 0.7));
+  transition: transform .65s cubic-bezier(.22,1,.36,1), opacity .25s ease;
+}
+.hero-enter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  font-size: clamp(13px, 3cqw, 15px);
+  letter-spacing: .28em;
+  padding-left: .28em;
+  color: #f4dfb7;
+}
+.hero-enter-label::before,
+.hero-enter-label::after {
+  content: "";
+  width: clamp(12px, 3.2cqw, 18px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(237, 209, 154, 0.78));
+  transition: width .3s cubic-bezier(.22,1,.36,1), opacity .25s ease;
+}
+.hero-enter-label::after {
+  background: linear-gradient(90deg, rgba(237, 209, 154, 0.78), transparent);
+}
+.hero-enter-link:is(:hover,:focus-visible) .hero-enter-label::before,
+.hero-enter-link:is(:hover,:focus-visible) .hero-enter-label::after {
+  width: clamp(18px, 4.8cqw, 26px);
+}
 .volume {
-  left:calc(50% + 45% * sin(var(--angle)));
-  top:calc(50% - 45% * cos(var(--angle)));
-  translate:-50% -50%;
-  min-height:44px;
-  min-width:48px;
+  left: calc(50% + 45% * sin(var(--angle)));
+  top: calc(50% - 45% * cos(var(--angle)));
+  translate: -50% -50%;
+  min-height: 44px;
+  min-width: 48px;
 }
 .md-typeset .astrolabe a:is(.volume,.hero-enter-link):is(:hover,:focus-visible) {
-  color:white;
-  text-shadow:0 0 10px #ffbc53,0 1px 6px black;
-  scale:1.04;
+  color: #fffaf0;
+  text-shadow:
+    0 0 14px rgba(237, 209, 154, 0.58),
+    0 1px 8px rgba(8, 6, 12, 0.95);
 }
-.hero-enter-link:is(:hover,:focus-visible) img {transform: rotate(90deg)}
+.md-typeset .astrolabe a.volume:is(:hover,:focus-visible) {
+  transform: scale(1.035);
+}
+.hero-enter-link:is(:hover,:focus-visible) img {
+  transform: rotate(90deg);
+  opacity: 1;
+}
 @media (max-aspect-ratio:1/1) {
-  .hero-section {background:linear-gradient(transparent 30%, #090b1888),var(--hero-image) center top / cover}
-  .astrolabe {width:min(83vw,49vh,490px); left:50%; translate:-50% 0;bottom:max(4%,env(safe-area-inset-bottom))}
+  .hero-section {
+    background: var(--hero-image) center top / cover;
+  }
+  .hero-section::before {
+    background:
+      linear-gradient(180deg, rgba(14, 12, 18, 0.08) 0%, transparent 26%, rgba(14, 12, 18, 0.56) 62%, rgba(14, 12, 18, 0.86) 100%);
+  }
+  .astrolabe {
+    width: min(84vw, 50vh, 480px);
+    left: 50%;
+    translate: -50% 0;
+    bottom: max(4%, env(safe-area-inset-bottom));
+  }
 }
-.volume:is(:nth-child(3),:nth-child(7)) {writing-mode:vertical-rl; min-height:60px}
+.volume:is(:nth-child(3),:nth-child(7)) {
+  writing-mode: vertical-rl;
+  min-height: 60px;
+}
 @media (max-width: 480px), (max-height: 570px) {
-  .md-typeset .astrolabe a.volume { letter-spacing:0; padding:0; font-size:13px }
+  .md-typeset .astrolabe a.volume {
+    letter-spacing: .04em;
+    padding: 0;
+    font-size: 13px;
+  }
+  .md-typeset .astrolabe .hero-kicker {
+    font-size: 9px;
+    letter-spacing: .24em;
+    padding-left: .24em;
+  }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .dial {animation:align-stars 1.2s cubic-bezier(.2,.8,.25,1) backwards}
-  .volume {animation:light-stars .65s .15s backwards}
+  .dial { animation: align-stars .75s cubic-bezier(.2,.8,.25,1) backwards }
+  .volume { animation: light-stars .45s cubic-bezier(.22,1,.36,1) backwards }
 }
-@keyframes align-stars {from {opacity:0; transform:rotate(-20deg) scale(.89)}}
-@keyframes light-stars {from {opacity:0; translate:-50% -30%}}
+@keyframes align-stars { from { opacity: .4; transform: rotate(-10deg) scale(.96) } }
+@keyframes light-stars { from { opacity: .35; translate: -50% -42% } }
