@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://annals.telysta.com/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://annals.telysta.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://annals.telysta.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://annals.telysta.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://annals.telysta.com/" />
+  </url>
+  <url>
+    <loc>https://annals.telysta.com/ja/human/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://annals.telysta.com/%E6%98%9F%E8%BE%B0%E5%BE%AE%E5%85%89/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://annals.telysta.com/en/human/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://annals.telysta.com/ja/human/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://annals.telysta.com/%E6%98%9F%E8%BE%B0%E5%BE%AE%E5%85%89/" />
+  </url>
+  <url>
+    <loc>https://annals.telysta.com/ja/world/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://annals.telysta.com/%E4%B8%96%E7%95%8C%E6%80%BB%E8%A7%88/%E4%B8%96%E7%95%8C%E5%9F%BA%E7%A1%80/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://annals.telysta.com/en/world/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://annals.telysta.com/ja/world/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://annals.telysta.com/%E4%B8%96%E7%95%8C%E6%80%BB%E8%A7%88/%E4%B8%96%E7%95%8C%E5%9F%BA%E7%A1%80/" />
+  </url>
+</urlset>
