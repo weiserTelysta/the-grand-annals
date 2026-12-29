@@ -1,31 +1,27 @@
 (() => {
   document.documentElement.classList.add("has-js");
 
-  const scriptUrl = document.currentScript
-    ? new URL(document.currentScript.src, window.location.href)
-    : new URL("assets/javascripts/annals.js", document.baseURI);
-
-  const periods = {
+  const showcasePeriods = {
     morning: {
       range: [6, 12],
-      file: "Telysta&Losalind_Library_day_01"
+      label: "晨光 · 晨服"
     },
     afternoon: {
       range: [12, 18],
-      file: "Telysta&Losalind_Library_day_02"
+      label: "午后 · 晨服"
     },
     evening: {
       range: [18, 22],
-      file: "Telysta&Losalind_Library_night_01"
+      label: "暮色 · 正服"
     },
     night: {
       range: [22, 6],
-      file: "Telysta&Losalind_Library_night_02"
+      label: "深夜 · 正服"
     }
   };
 
   function getCurrentPeriod(hour) {
-    return Object.entries(periods).find(([, config]) => {
+    return Object.entries(showcasePeriods).find(([, config]) => {
       const [start, end] = config.range;
       return start < end
         ? hour >= start && hour < end
@@ -33,65 +29,30 @@
     })?.[0] || "night";
   }
 
-  function revealHero(body) {
-    window.requestAnimationFrame(() => body.classList.add("hero-ready"));
-  }
+  function initializeHomeShowcase() {
+    const showcase = document.querySelector("[data-home-showcase]");
+    if (!showcase || showcase.dataset.initialized === "true") return;
 
-  function getHeroImageVariant() {
-    if (window.matchMedia("(orientation: portrait)").matches) return "mobile-960";
+    showcase.dataset.initialized = "true";
+    const period = getCurrentPeriod(new Date().getHours());
+    const src = showcase.dataset[`src${period[0].toUpperCase()}${period.slice(1)}`];
+    const image = showcase.querySelector(".home-showcase__image");
+    const link = showcase.querySelector(".home-showcase__link");
+    const periodLabel = showcase.querySelector("[data-home-showcase-period]");
 
-    const pixelWidth = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
-    return pixelWidth > 1800 ? "desktop-2560" : "desktop-1600";
-  }
-
-  function initializeHero() {
-    const hero = document.querySelector("[data-hero]");
-    if (!hero || hero.dataset.initialized === "true") return;
-
-    hero.dataset.initialized = "true";
-    const needle = hero.querySelector(".needle");
-    if (needle) {
-      let bearing = 0;
-      hero.querySelectorAll(".volume").forEach((link) => {
-        const point = () => {
-          const angle = parseFloat(link.style.getPropertyValue("--angle"));
-          bearing += ((angle - bearing) % 360 + 540) % 360 - 180;
-          needle.style.transform = `rotate(${bearing}deg)`;
-        };
-        link.addEventListener("pointerenter", point);
-        link.addEventListener("focus", point);
-      });
+    showcase.dataset.annalsPeriod = period;
+    if (periodLabel && showcasePeriods[period]) {
+      periodLabel.textContent = showcasePeriods[period].label;
     }
-    const body = document.body;
-    const period = document.documentElement.dataset.annalsPeriod
-      || getCurrentPeriod(new Date().getHours());
-    const variant = document.documentElement.dataset.annalsImageVariant
-      || getHeroImageVariant();
-    const imageUrl = new URL(
-      `../illustration/${periods[period].file}-${variant}.webp`,
-      scriptUrl
-    );
-
-    Object.keys(periods).forEach((key) => body.classList.remove(`time-${key}`));
-    body.classList.add(`time-${period}`);
-
-    const image = new Image();
-    image.decoding = "async";
-    image.fetchPriority = "high";
-    image.src = imageUrl.href;
-
-    const applyImage = () => {
-      hero.style.setProperty("--hero-image", `url("${imageUrl.href}")`);
-      revealHero(body);
-    };
-
-    if (image.complete) applyImage();
-    else {
-      image.addEventListener("load", applyImage, { once: true });
-      image.addEventListener("error", () => revealHero(body), { once: true });
+    if (src) {
+      if (image && image.getAttribute("src") !== src) image.setAttribute("src", src);
+      if (link && link.getAttribute("href") !== src) link.setAttribute("href", src);
+      try {
+        if (typeof lightbox !== "undefined" && typeof lightbox.reload === "function") {
+          lightbox.reload();
+        }
+      } catch (_) {}
     }
-
-    window.setTimeout(() => revealHero(body), 180);
   }
 
   function enhanceAccessibility() {
@@ -357,7 +318,7 @@
     const currentLang = root.lang.slice(0, 2);
     return {
       current: currentLang === "en" || currentLang === "ja" ? currentLang : "zh",
-      zh: marker?.dataset.zh || "/开始阅读/",
+      zh: marker?.dataset.zh || "/",
       en: marker?.dataset.en || "/en/",
       ja: marker?.dataset.ja || "/ja/"
     };
@@ -528,13 +489,20 @@
   });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const EXIT_DURATION_MS = 140;
+  const ARRIVAL_DURATION_MS = 400;
   let lastAnimatedPath = location.pathname;
   let activeExitAnimation = null;
   let exitRecoveryTimer = 0;
+  let exitHandoffTimer = 0;
+  let exitSequence = 0;
+  let replayingNavigationClick = false;
 
   function clearPageExit() {
     window.clearTimeout(exitRecoveryTimer);
+    window.clearTimeout(exitHandoffTimer);
     exitRecoveryTimer = 0;
+    exitHandoffTimer = 0;
     if (activeExitAnimation) {
       activeExitAnimation.cancel();
       activeExitAnimation = null;
@@ -549,14 +517,15 @@
     // Single lightweight compositor layer prevents GPU texture spikes on long illustrated entries.
     container.animate(
       [
-        { opacity: 0.08, transform: "translate3d(0, 7px, 0)" },
+        { opacity: 0, transform: "translate3d(0, 12px, 0)" },
         { opacity: 1, transform: "translate3d(0, 0, 0)" }
       ],
-      { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      { duration: ARRIVAL_DURATION_MS, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
     );
   }
 
   document.addEventListener("click", (event) => {
+    if (replayingNavigationClick) return;
     if (
       reducedMotion.matches ||
       root.dataset.annalsPage !== "content" ||
@@ -568,36 +537,64 @@
       event.altKey
     ) return;
     const link = event.target.closest?.("a[href]");
-    if (!link || link.target || link.hasAttribute("download")) return;
+    if (!link || link.target || link.hasAttribute("download") || link.classList.contains("glightbox")) return;
+    const rawHref = link.getAttribute("href") || "";
+    if (!rawHref || rawHref.startsWith("#")) return;
     const to = new URL(link.href, location.href);
     const edition = (path) => path.match(/^\/(en|ja)(?:\/|$)/)?.[1] || "zh";
     if (
       to.origin !== location.origin ||
       to.pathname === location.pathname ||
-      to.pathname === "/" ||
       edition(to.pathname) !== edition(location.pathname)
     ) return;
     const content = document.querySelector(".md-content__inner");
     if (!content || typeof content.animate !== "function") return;
+
+    // Complete a brief, deliberate exit breath before Material swaps the document.
+    event.preventDefault();
+    event.stopImmediatePropagation();
     clearPageExit();
+    const token = ++exitSequence;
+    let handedOff = false;
+
+    const handoff = () => {
+      if (handedOff || token !== exitSequence) return;
+      handedOff = true;
+      window.clearTimeout(exitHandoffTimer);
+      exitHandoffTimer = 0;
+      if (!link.isConnected) {
+        location.assign(to.href);
+        return;
+      }
+      replayingNavigationClick = true;
+      try {
+        link.click();
+      } finally {
+        replayingNavigationClick = false;
+      }
+    };
+
     activeExitAnimation = content.animate(
       [
-        { opacity: 1, transform: "translateY(0)" },
-        { opacity: 0.42, transform: "translateY(-4px)" }
+        { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        { opacity: 0, transform: "translate3d(0, -6px, 0)" }
       ],
-      { duration: 150, easing: "cubic-bezier(0.32, 0, 0.67, 0)", fill: "forwards" }
+      { duration: EXIT_DURATION_MS, easing: "cubic-bezier(0.32, 0, 0.67, 0)", fill: "forwards" }
     );
-    exitRecoveryTimer = window.setTimeout(clearPageExit, 900);
+    activeExitAnimation.onfinish = handoff;
+    exitHandoffTimer = window.setTimeout(handoff, EXIT_DURATION_MS + 24);
+    exitRecoveryTimer = window.setTimeout(clearPageExit, 1200);
   }, true);
 
   function initializePage() {
+    exitSequence += 1;
     clearPageExit();
     initializeReader();
     initializeTranslationNotice();
     observeColorScheme();
     enhanceAccessibility();
     initializePaletteContinuity();
-    initializeHero();
+    initializeHomeShowcase();
     initializeTocCursor();
     initializeDisclosures();
     if (location.pathname !== lastAnimatedPath) {
@@ -617,17 +614,14 @@
   }
 })();
 
-// Each edition owns a separate navigation tree and search index. The
-// illustrated Chinese cover also has its own document theme and resources.
+// Each edition owns a separate navigation tree and search index.
 window.addEventListener("click", (event) => {
   const link = event.target.closest?.("a[href]");
   if (!link || event.defaultPrevented || link.target || link.hasAttribute("download") ||
       event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const to = new URL(link.href, location.href);
   const edition = path => path.match(/^\/(en|ja)(?:\/|$)/)?.[1] || "zh";
-  if (to.origin === location.origin &&
-      (edition(to.pathname) !== edition(location.pathname) ||
-       (to.pathname === "/") !== (location.pathname === "/"))) {
+  if (to.origin === location.origin && edition(to.pathname) !== edition(location.pathname)) {
     event.stopImmediatePropagation();
   }
 }, true);
@@ -655,7 +649,7 @@ window.addEventListener("click", (event) => {
     const url = new URL(link.href, location.href);
     const path = url.pathname;
     if (url.origin !== location.origin || url.search || !path.endsWith("/") ||
-        path === "/" || path === location.pathname ||
+        path === location.pathname ||
         edition(path) !== edition(location.pathname)) return null;
     const expires = warmed.get(path);
     if (expires && expires > Date.now()) return null;
@@ -715,15 +709,11 @@ window.addEventListener("click", (event) => {
     const start = () => {
       idleHandle = 0;
       if (document.visibilityState !== "visible" || networkLimited()) return;
-      if (document.documentElement.dataset.annalsPage === "home") {
-        enqueueLinks(".hero-enter-link, .hero-volumes a.volume");
-      } else {
-        enqueueLinks(".md-tabs a");
-        enqueueLinks(".md-sidebar--primary .md-nav__link[href]");
-      }
+      enqueueLinks(".md-tabs a");
+      enqueueLinks(".md-sidebar--primary .md-nav__link[href]");
       pumpQueue();
     };
-    const delay = document.documentElement.dataset.annalsPage === "home" ? 900 : 280;
+    const delay = 280;
     if (window.requestIdleCallback) {
       idleHandle = window.requestIdleCallback(start, { timeout: delay + 600 });
     } else {

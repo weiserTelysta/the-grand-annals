@@ -247,13 +247,6 @@ html[data-annals-scheme="slate"] {
   --md-footer-fg-color: #9e968d;
 }
 
-html[data-annals-page="home"] {
-  --annals-canvas: #121118;
-  --annals-cover-accent: #d5b66e;
-  --annals-cover-text: #fdf7ec;
-  --annals-cover-title: #f4dfb7;
-}
-
 @media screen and (min-width: 76.25em) {
   :root,
   [data-md-color-scheme="default"],

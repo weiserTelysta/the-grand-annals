@@ -3,7 +3,7 @@
 {% block htmltitle %}
   {% if not page %}
     <title>{{ '档案未寻得' if config.theme.language == 'zh' else 'Page not found' }}｜{{ config.site_name }}</title>
-  {% elif page.meta and page.meta.annals_cover %}
+  {% elif page.is_homepage and config.theme.language == 'zh' %}
     <title>{{ config.site_name }}｜原创幻想世界观与架空文明纪年</title>
   {% elif page.is_homepage %}
     <title>{{ config.site_name }} · {{ '幻想世界の年代記' if config.theme.language == 'ja' else 'A fantasy chronicle by Weiser' }}</title>
@@ -16,7 +16,7 @@
 
 {% block content %}
   {% set theme_language = config.theme.language | d('zh', true) %}
-  {% set edition_zh = editions['zh-CN'].replace('https://annals.telysta.com', '') if editions and editions.get('zh-CN') else '/开始阅读/' %}
+  {% set edition_zh = editions['zh-CN'].replace('https://annals.telysta.com', '') if editions and editions.get('zh-CN') else '/' %}
   {% set edition_en = editions['en'].replace('https://annals.telysta.com', '') if editions and editions.get('en') else '/en/' %}
   {% set edition_ja = editions['ja'].replace('https://annals.telysta.com', '') if editions and editions.get('ja') else '/ja/' %}
   <span
@@ -70,7 +70,46 @@
     {{ super() }}
   {% if annals_lead_page %}</div>{% endif %}
   {% include "partials/related.html" %}
-  {% if page and page.file and page.file.src_uri == "开始阅读/index.md" %}
+  {% if page and page.is_homepage and theme_language == 'zh' %}
+    {% set media_base = (config.extra.media_base_url | d('https://assets.telysta.com', true)).rstrip('/') %}
+    {% set showcase_day = media_base ~ '/telysta-images/Rhaelysa/rhaelysa%26telysta_librarystaircase_01.webp' %}
+    {% set showcase_evening = media_base ~ '/telysta-images/Rhaelysa/rhaelysa%26telysta_librarystaircase_03.webp' %}
+    {% set showcase_night = media_base ~ '/telysta-images/Rhaelysa/rhaelysa%26telysta_librarystaircase_04.webp' %}
+    <figure
+      class="home-showcase"
+      data-home-showcase
+      data-src-morning="{{ showcase_day }}"
+      data-src-afternoon="{{ showcase_day }}"
+      data-src-evening="{{ showcase_evening }}"
+      data-src-night="{{ showcase_night }}"
+    >
+      <a
+        class="glightbox home-showcase__link"
+        data-type="image"
+        data-width="auto"
+        data-height="auto"
+        data-desc-position="bottom"
+        href="{{ showcase_day }}"
+        aria-label="放大查看《龙冠枯荣》书馆长阶插画"
+      >
+        <img
+          class="home-showcase__image"
+          src="{{ showcase_day }}"
+          alt="特莉丝塔与蕾莉萨在王廷书馆长阶上的场景插画"
+          width="3200"
+          height="2036"
+          loading="lazy"
+          decoding="async"
+        >
+      </a>
+      <figcaption class="home-showcase__caption">
+        <span class="home-showcase__meta">
+          <span class="home-showcase__period" data-home-showcase-period>日间 · 晨服</span>
+          <span class="home-showcase__title">塞勒林书馆长阶 · 绘 / HojA</span>
+        </span>
+        <span class="home-showcase__hint">点击赏析全图</span>
+      </figcaption>
+    </figure>
     <aside class="edition-note">译本选读　<a href="https://annals.telysta.com/en/" lang="en">English</a>　<a href="https://annals.telysta.com/ja/" lang="ja">日本語</a></aside>
   {% endif %}
   {% if editions and config.theme.language != 'zh' %}
@@ -81,18 +120,14 @@
 {% endblock %}
 
 {% block footer %}
-  {% set is_annals_cover = page and page.meta and page.meta.annals_cover %}
-  {% if not is_annals_cover %}
-    <div class="annals-ornament" aria-hidden="true">
-      <span class="annals-ornament__mark"></span>
-    </div>
-  {% endif %}
+  <div class="annals-ornament" aria-hidden="true">
+    <span class="annals-ornament__mark"></span>
+  </div>
   {{ super() }}
 {% endblock %}
 
 {% block extrahead %}
   {{ super() }}
-  {% set is_annals_cover = page and page.meta and page.meta.annals_cover %}
   <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" sizes="180x180">
@@ -100,7 +135,7 @@
   <meta name="color-scheme" content="light dark">
   <meta
     name="theme-color"
-    content="{{ '#121118' if is_annals_cover else '#FCF7EF' }}"
+    content="#FCF7EF"
     data-annals-theme-color
   >
   <script>
@@ -123,7 +158,7 @@
       }
 
       root.dataset.annalsScheme = scheme === "slate" ? "slate" : "default";
-      root.dataset.annalsPage = "{{ 'home' if is_annals_cover else 'content' }}";
+      root.dataset.annalsPage = "content";
       root.dataset.annalsLeadPage = "{{ 'true' if annals_lead_page else 'false' }}";
       try {
         if (sessionStorage.getItem("annals:ai-translation-notice-dismissed") === "1") {
@@ -131,84 +166,20 @@
         }
       } catch (_) {}
       root.style.colorScheme = scheme === "slate" ? "dark" : "light";
-      const pageIsCover = {% if is_annals_cover %}true{% else %}false{% endif %};
       const themeTokens = getComputedStyle(root);
       const resolvedCanvas = themeTokens.getPropertyValue("--annals-canvas").trim();
-      const resolvedChrome = pageIsCover
-        ? resolvedCanvas
-        : themeTokens.getPropertyValue("--annals-header-bg").trim();
+      const resolvedChrome = themeTokens.getPropertyValue("--annals-header-bg").trim();
       root.style.backgroundColor = resolvedCanvas;
       const themeColor = document.querySelector("meta[data-annals-theme-color]");
       if (themeColor) themeColor.content = resolvedChrome;
-
-      {% if is_annals_cover %}
-        const coverImages = {
-          morning: "Telysta&Losalind_Library_day_01",
-          afternoon: "Telysta&Losalind_Library_day_02",
-          evening: "Telysta&Losalind_Library_night_01",
-          night: "Telysta&Losalind_Library_night_02"
-        };
-        const hour = new Date().getHours();
-        const coverPeriod = hour >= 6 && hour < 12
-          ? "morning"
-          : hour >= 12 && hour < 18
-            ? "afternoon"
-            : hour >= 18 && hour < 22
-              ? "evening"
-              : "night";
-        const coverImageBase = "{{ 'assets/illustration/' | url }}".replace(/\/?$/, "/");
-        const coverIsMobile = window.matchMedia("(orientation: portrait)").matches;
-        const coverPixelWidth = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
-        const coverVariant = coverIsMobile
-          ? "mobile-960"
-          : coverPixelWidth > 1800
-            ? "desktop-2560"
-            : "desktop-1600";
-        const coverImagePreload = document.createElement("link");
-
-        root.dataset.annalsPeriod = coverPeriod;
-        root.dataset.annalsImageVariant = coverVariant;
-        coverImagePreload.rel = "preload";
-        coverImagePreload.as = "image";
-        coverImagePreload.type = "image/webp";
-        coverImagePreload.fetchPriority = "high";
-        coverImagePreload.href = new URL(
-          `${coverImageBase}${coverImages[coverPeriod]}-${coverVariant}.webp`,
-          document.baseURI
-        ).href;
-        document.head.append(coverImagePreload);
-      {% endif %}
     })();
   </script>
-  {% if is_annals_cover %}
-    <link
-      rel="preload"
-      href="{{ 'assets/fonts/noto-serif-sc-cover-600.woff2' | url }}"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    >
-    <link
-      rel="preload"
-      href="{{ 'assets/fonts/cormorant-garamond.woff2' | url }}"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    >
-    <link
-      rel="preload"
-      href="{{ 'assets/fonts/noto-sans-sc-reading.woff2' | url }}"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    >
-  {% endif %}
   {% if page %}
-    {% set social_title = (config.site_name ~ '｜原创幻想世界观与架空文明纪年') if is_annals_cover else (config.site_name if page.is_homepage else page.meta.title | d(page.title, true)) %}
+    {% set theme_language = config.theme.language | d('zh', true) %}
+    {% set social_title = (config.site_name ~ '｜原创幻想世界观与架空文明纪年') if (page.is_homepage and theme_language == 'zh') else (config.site_name if page.is_homepage else page.meta.title | d(page.title, true)) %}
     {% set social_description = page.meta.description | d(config.site_description, true) %}
     {% set canonical_url = page.canonical_url | d(config.site_url, true) %}
     {% set social_image = 'https://annals.telysta.com/assets/brand/social-card.png' %}
-    {% set theme_language = config.theme.language | d('zh', true) %}
     {% set default_language = 'zh-CN' if theme_language == 'zh' else theme_language %}
     {% set page_language = page.meta.lang | d(default_language, true) %}
     {% set social_locale = 'zh_CN' if page_language == 'zh-CN' else ('ja_JP' if page_language == 'ja' else 'en_US') %}

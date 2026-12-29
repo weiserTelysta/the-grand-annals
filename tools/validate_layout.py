@@ -21,8 +21,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 CASES = (
     ("", 360, 800, "default"),
     ("", 1440, 900, "slate"),
-    ("开始阅读/", 2048, 1200, "default"),
-    ("开始阅读/", 2048, 1200, "slate"),
+    ("", 2048, 1200, "default"),
+    ("", 2048, 1200, "slate"),
     ("法则设定/", 360, 800, "default"),
     ("法则设定/", 1024, 768, "default"),
     ("法则设定/", 1440, 900, "slate"),
@@ -125,7 +125,10 @@ def inspect(driver: webdriver.Chrome) -> dict[str, object]:
         const disclosureStyles = disclosureTitle ? getComputedStyle(disclosureTitle) : null;
         const searchIcon = document.querySelector('.md-search__input + .md-search__icon');
         const footerAuthor = document.querySelector('.md-copyright__author');
-        const hero = document.querySelector('.hero-section');
+        const showcase = document.querySelector('[data-home-showcase]');
+        const showcaseImage = showcase?.querySelector('.home-showcase__image');
+        const showcaseLink = showcase?.querySelector('.home-showcase__link');
+        const showcaseRect = showcase?.getBoundingClientRect();
         const searchForm = document.querySelector('.md-search__form');
         const searchIconElement = searchForm?.querySelector('.md-search__icon[for="__search"]');
         const ornamentLayer = document.querySelector('.annals-ornament');
@@ -204,7 +207,6 @@ def inspect(driver: webdriver.Chrome) -> dict[str, object]:
         const headerLogoIconRect = headerLogoIcon?.getBoundingClientRect();
         const tabsGridRect = tabsGrid?.getBoundingClientRect();
         const mainInnerRect = document.querySelector('.md-main__inner')?.getBoundingClientRect();
-        const heroRect = hero?.getBoundingClientRect();
         const searchRect = searchForm?.getBoundingClientRect();
         const searchIconRect = searchIconElement?.getBoundingClientRect();
         const paletteRect = paletteButtons[0]?.getBoundingClientRect();
@@ -252,15 +254,13 @@ def inspect(driver: webdriver.Chrome) -> dict[str, object]:
           tabsListScrollHeight: tabsList?.scrollHeight ?? 0,
           tabsListVerticalOverflow: Boolean(tabsList && tabsList.scrollHeight > tabsList.clientHeight),
           tabsListOverflowY: tabsListStyles?.overflowY ?? null,
-          heroActions: article ? article.querySelectorAll('.hero-actions a').length : 0,
-          usableVolumes: hero ? [...hero.querySelectorAll('a.volume')].filter(link => {
-            const {left, top, right, bottom} = link.getBoundingClientRect();
-            const hit = document.elementFromPoint((left + right)/2, (top + bottom)/2);
-            return left >= 0 && top >= 0 && right <= innerWidth && bottom <= innerHeight
-              && hit?.closest('a') === link;
-          }).length : 0,
-          heroLeft: heroRect?.left ?? null,
-          heroWidth: heroRect?.width ?? null,
+          showcasePresent: Boolean(showcase && showcaseImage && showcaseLink),
+          showcaseSrc: showcaseImage?.getAttribute('src') ?? null,
+          showcaseHref: showcaseLink?.getAttribute('href') ?? null,
+          showcaseLightbox: Boolean(showcaseLink?.classList.contains('glightbox')),
+          showcasePeriod: showcase?.dataset.annalsPeriod ?? null,
+          showcaseLeft: showcaseRect?.left ?? null,
+          showcaseRight: showcaseRect?.right ?? null,
           mainInnerLeft: mainInnerRect?.left ?? null,
           mainInnerWidth: mainInnerRect?.width ?? null,
           articleLeft: rect?.left ?? -1,
@@ -757,21 +757,21 @@ def main() -> int:
                 errors.append(f"{label}: search icon does not use the scheme-aware color token {result}")
             if not result["isHome"] and result["footerAuthorDecoration"] != "none":
                 errors.append(f"{label}: footer author link must not be underlined {result}")
-            expected_palette_buttons = 0 if result["isHome"] else 1
+            expected_palette_buttons = 1
             if result["paletteButtons"] != expected_palette_buttons:
                 errors.append(f"{label}: expected one visible theme control {result}")
-            if result["isHome"] and result["usableVolumes"] != 8:
-                errors.append(f"{label}: a volume is clipped or unreachable {result}")
-            if result["isHome"] and result["heroActions"] != 1:
-                errors.append(f"{label}: homepage must expose one primary entry {result}")
-            if result["isHome"] and result["scrollHeight"] > result["viewportHeight"] + 1:
-                errors.append(f"{label}: homepage unexpectedly scrolls {result}")
-            if result["isHome"] and (
-                result["heroLeft"] is None
-                or abs(result["heroLeft"]) > 1
-                or abs(result["heroWidth"] - result["layoutViewportWidth"]) > 1
-            ):
-                errors.append(f"{label}: homepage hero does not fill the viewport {result}")
+            if route == "":
+                if not result["showcasePresent"]:
+                    errors.append(f"{label}: homepage bottom library showcase is missing {result}")
+                else:
+                    if not str(result["showcaseSrc"] or "").startswith("https://assets.telysta.com/"):
+                        errors.append(f"{label}: homepage showcase image does not use Cloudflare R2 CDN {result}")
+                    if result["showcaseSrc"] != result["showcaseHref"] or not result["showcaseLightbox"]:
+                        errors.append(f"{label}: homepage showcase lightbox target is out of sync {result}")
+                    if not result["showcasePeriod"]:
+                        errors.append(f"{label}: homepage showcase period did not initialize {result}")
+                    if result["showcaseRight"] is not None and result["showcaseRight"] > result["viewport"] + 1:
+                        errors.append(f"{label}: homepage showcase overflows viewport {result}")
             if not result["isHome"] and width >= 1220:
                 if result["desktopAuxiliaryButtons"]:
                     errors.append(f"{label}: desktop header exposes drawer or duplicate search buttons {result}")

@@ -10,25 +10,19 @@ watch:
   - overrides
 exclude_docs: |
   404.md
-  assets/character art/Telysta/*.png
-  assets/illustration/Telysta&Losalind_Library_day_01.webp
-  assets/illustration/Telysta&Losalind_Library_day_02.webp
-  assets/illustration/Telysta&Losalind_Library_night_01.webp
-  assets/illustration/Telysta&Losalind_Library_night_02.webp
-  assets/images/social-card.png
 
 extra_css:
-  - assets/stylesheets/tokens.css?v=aurea-5
-  - assets/stylesheets/base.css?v=aurea-5
+  - assets/stylesheets/tokens.css?v=aurea-6
+  - assets/stylesheets/base.css?v=aurea-6
   - assets/stylesheets/components.css?v=aurea-5
   - assets/stylesheets/ambient.css?v=aurea-5
-  - assets/stylesheets/home.css?v=aurea-3
+  - assets/stylesheets/home.css?v=aurea-6
   - assets/stylesheets/responsive.css?v=atlas-5
 
-  - assets/stylesheets/folio.css?v=aurea-5
+  - assets/stylesheets/folio.css?v=aurea-6
 
 extra_javascript:
-  - assets/javascripts/annals.js?v=touch-7
+  - assets/javascripts/annals.js?v=touch-8
   - assets/javascripts/ambient.js?v=aurea-5
 
 theme:
@@ -71,6 +65,7 @@ theme:
 extra:
   generator: false
   author_url: https://telysta.com/
+  media_base_url: https://assets.telysta.com
 
 copyright: "龙冠枯荣 / The Grand Annals"
 

@@ -53,7 +53,7 @@ _TYPE_BY_ROOT = {
 }
 
 _LEAD_PAGES = {
-    "开始阅读/index.md",
+    "index.md",
     "索引/index.md",
     "历史纪元/index.md",
     "山河地理/index.md",
@@ -138,7 +138,7 @@ def _enhance_markdown(markdown: str, page) -> str:
     lines = [line for line in markdown.splitlines() if not _ATTRIBUTE_ONLY.match(line.strip())]
 
     heading_classes: dict[str, str] = {}
-    if src_uri == "开始阅读/index.md":
+    if src_uri == "index.md":
         heading_classes = {
             "建议阅读顺序": "reading-heading",
             "按兴趣探索": "topic-heading",
@@ -204,7 +204,7 @@ def on_files(files, config):
             continue
 
         src_uri = file.src_uri.replace("\\", "/")
-        if src_uri in {"index.md", "404.md", "索引/index.md", "开始阅读/index.md"}:
+        if src_uri in {"index.md", "404.md", "索引/index.md"}:
             continue
 
         metadata, body = _read_page(docs_dir / file.src_uri)
@@ -305,8 +305,10 @@ def on_page_markdown(markdown, page, config, files):
         page.meta["tags"] = list(dict.fromkeys([*tags, *aliases]))
 
     # The lightbox plugin otherwise injects its CSS and JavaScript into every
-    # page. Derive the opt-in from authored Markdown so writers need no UI meta.
-    page.meta["glightbox"] = bool(_MARKDOWN_IMAGE.search(markdown))
+    # page. Derive the opt-in from authored Markdown and the homepage showcase.
+    src_uri = page.file.src_uri.replace("\\", "/")
+    is_zh_home = src_uri == "index.md" and config.theme.get("language") == "zh"
+    page.meta["glightbox"] = bool(_MARKDOWN_IMAGE.search(markdown)) or is_zh_home
     markdown = _enhance_markdown(markdown, page)
     if page.file.src_uri.replace("\\", "/") != "索引/index.md":
         return markdown

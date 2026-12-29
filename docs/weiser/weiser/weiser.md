@@ -21,8 +21,8 @@
 **喜好**：
 - 毫无顾忌地将华而不实的法术倾泻而出。
 - 将世间的珍品书籍纳入自己的收藏，并在无尽的岁月里随手翻阅。
-![[薇瑟-透明底.png]]
-![[薇瑟-二视图透明底.png]]
+![薇瑟立绘](https://assets.telysta.com/telysta-images/Weiser/weiser_officialoutfit_fullbody.webp)
+![薇瑟二视图](https://assets.telysta.com/telysta-images/Weiser/weiser_officialoutfit_design.webp)
 ### 特征
 ———————————————————————
 ```

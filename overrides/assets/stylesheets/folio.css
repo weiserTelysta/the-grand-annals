@@ -325,4 +325,3 @@ html[data-reading-focus] :is(.annals-dust,.annals-ornament,.md-tabs,.md-path) {v
   .md-path__link {white-space:nowrap}
 }
 .md-content article.md-typeset > blockquote {max-width:44ic}
-.md-typeset .hero-insignia img {box-shadow:none;border-radius:0;}
